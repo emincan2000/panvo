@@ -1,5 +1,5 @@
 // Uçtan uca: tek dosyalık editör ve indirilen okuma kopyası, çevrimdışı ve ayrı Chromium profilinde.
-//   npm run build && npm run test:e2e [-- dist/Cizgi-Roman-Motoru-v0.1.html]
+//   npm run build && npm run test:e2e [-- dist/Karebeste-v0.1.1.html]
 // Test görseli ve sesi burada üretilir. Başka dosya denemek için: CRM_IMAGE=... CRM_AUDIO=...
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
@@ -11,8 +11,8 @@ import { deflateSync, crc32 } from 'node:zlib';
 
 const root = new URL('../', import.meta.url).pathname;
 const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-const editorFile = resolve(process.argv[2] || join(root, 'dist/Cizgi-Roman-Motoru-v' + version.replace(/\.0$/, '') + '.html'));
-const work = await mkdtemp(join(tmpdir(), 'cizgi-roman-e2e-'));
+const editorFile = resolve(process.argv[2] || join(root, 'dist/Karebeste-v' + version.replace(/\.0$/, '') + '.html'));
+const work = await mkdtemp(join(tmpdir(), 'karebeste-e2e-'));
 const shots = process.env.CRM_SHOTS || work;
 const profile = join(work, 'profile'), downloads = join(work, 'downloads');
 await mkdir(join(work, 'editor')); await mkdir(join(work, 'reader')); await mkdir(downloads);
@@ -137,6 +137,20 @@ try {
   await ed.until(`document.querySelectorAll('#strip .thumb').length === 3 && !document.querySelector('main').inert`, 'örnek proje açılmadı');
   await ed.eval(`window.set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
     window.ui = id => document.getElementById(id); window.st = () => ui('status').textContent; true`);
+  // Örnek proje: gömülü üç WebP ağsız çözülmeli, hiçbir karede ses olmamalı, kayıtta görseller taşınmalı.
+  await ed.until(`ui('title').value === 'Masa Kurulmadan' && ui('board').children.length === 3`, 'örnek proje yüklenmedi');
+  check(await ed.eval(`Promise.all([...ui('board').children].map(async tile => {
+    const src = getComputedStyle(tile).backgroundImage.slice(5, -2), img = new Image(), r = tile.getBoundingClientRect();
+    if (!src.startsWith('data:image/webp;base64,') || r.width < 50 || r.height < 50) return false;
+    img.src = src; await img.decode(); return img.naturalWidth >= 1600;
+  })).then(ok => ok.every(Boolean))`), 'örnek görseller görünmüyor veya çözülmedi');
+  check(await ed.eval(`!document.querySelector('.tile-audio-dot') && ui('listen').hidden && ui('audioName').textContent === 'Ses seçilmedi'`), 'örnek projede ses var');
+  const sample = await download(() => ed.eval(`ui('save').click()`));
+  const sampleData = JSON.parse(sample.text);
+  check(sample.name === 'Masa Kurulmadan.cizgiroman.json' && sampleData.panels.length === 3, 'örnek proje kaydı: ' + sample.name);
+  check(sampleData.panels.every(p => p.image.startsWith('data:image/webp;base64,') && p.audio === '' && p.audioName === ''), 'örnek kayıtta görsel/ses yanlış');
+  check(sampleData.panels.map(p => p.imageName).join() === 'talim-salonu.webp,sessiz-oda.webp,mumlu-masa.webp', 'örnek görsel adları yanlış');
+  await ed.shot('editor-ornek.png');
   await ed.eval(`ui('new').click()`);
   await ed.until(`ui('strip').children.length === 1 && st() === 'Yeni proje açıldı.'`, 'yeni proje açılmadı');
 

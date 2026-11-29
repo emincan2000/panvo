@@ -1,8 +1,8 @@
 {
-  "name": "cizgi-roman-motoru",
-  "version": "0.1.0",
+  "name": "karebeste",
+  "version": "0.1.1",
   "private": true,
-  "description": "Tarayıcıda çevrimdışı çalışan çizgi roman düzenleyici ve oynatıcı",
+  "description": "Görsellerini, konuşma balonlarını ve ses kayıtlarını etkileşimli bir çizgi romana dönüştür. Çevrimdışı düzenle, tek HTML dosyası olarak paylaş.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {

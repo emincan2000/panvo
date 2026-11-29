@@ -25,10 +25,21 @@ export async function buildBook(project) {
     const el = document.getElementById(id);
     return el.tagName === 'STYLE' ? el.textContent : load(el.href);
   }));
-  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Çizgi roman</title><style>
+  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karebeste</title><style>
   ${styles.join('\n')}
-  *{box-sizing:border-box}body{background:#18151b;color:#f8eee0;font:1rem system-ui;margin:auto;max-width:1280px;padding:2vw}header{display:flex;align-items:center;justify-content:space-between}h1{font:600 clamp(22px,3vw,42px) Georgia,serif;overflow-wrap:anywhere}button{font:inherit;color:inherit;background:#42303b;padding:.6em 1.3em;border:1px solid #c99185;border-radius:6px;cursor:pointer}main{position:relative;background:#252027;aspect-ratio:16/9;overflow:hidden}p{color:#d4c5c3}</style>
-  <header><h1></h1><button>Oku</button></header><main id="stage" class="reading-stage" aria-label="Çizgi roman"></main><p role="status">Kareye dokunarak veya sağ okla ilerleyebilirsin.</p>
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:#111318;color:#f3ede4}
+  body{min-height:100dvh;display:grid;align-content:center;gap:clamp(.75rem,2vw,1.25rem);background:radial-gradient(ellipse at 50% 0%,#222633 0%,#111318 68%);color:#f3ede4;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif;margin:auto;max-width:1240px;padding:clamp(.85rem,2.4vw,2rem)}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;padding:0;border:0;background:transparent}
+  h1{margin:0;font:700 clamp(1.35rem,3vw,2.15rem)/1.15 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.02em;color:#f7f1e6;overflow-wrap:anywhere}
+  button{font:600 .95rem/1.2 inherit;color:#1b110d;background:#f27656;padding:.62rem 1.3rem;border:1px solid #ff977c;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(242,118,86,.24);transition:background .15s,transform .12s}
+  button:hover{background:#ff8c6e}
+  button:active{transform:translateY(1px)}
+  button:focus-visible{outline:2px solid #ffb19b;outline-offset:3px}
+  main{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:linear-gradient(155deg,#faf3e5,#ede2cb);box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 0 1px rgba(255,248,236,.14)}
+  p{margin:0;color:#b8bcc8;font-size:.92rem;font-variant-numeric:tabular-nums}
+  </style>
+  <header><h1></h1><button type="button">Oku</button></header><main id="stage" class="reading-stage" aria-label="Çizgi roman"></main><p role="status">Kareye dokunarak veya sağ okla ilerleyebilirsin.</p>
   <script type="application/json" id="project">${data}</script><script type="importmap">${json({imports})}</script>
   <script type="module">
   import {readComic} from 'motor/reader';

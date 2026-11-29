@@ -1,9 +1,9 @@
 .reading-stage { container-type: inline-size; }
-.reading-stage .cm-page { inset: 2.2%; gap: 1.2cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.reading-stage .cm-page > .cm-panel { border: 0; outline: 0; background-color: #333039; image-rendering: auto; }
+.reading-stage .cm-page { inset: 2.2%; gap: 1.15cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.reading-stage .cm-page > .cm-panel { border: clamp(2px, .3cqi, 4px) solid #191716; outline: 0; background-color: #24262e; image-rendering: auto; box-shadow: 0 2px 10px rgba(10, 10, 14, .22); }
 .reading-stage .cm-page > .cm-panel > .cm-art { z-index: 0; transform-origin: center; }
-.reading-stage .cm-page .cm-b { padding: .5cqw 1cqw; border-width: 2px; font-size: clamp(8px, 1.85cqw, 26px); max-width: 90%; max-height: 90%; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
-.reading-stage .cm-page .cm-b.fx { font-size: clamp(12px, 3.8cqw, 54px); -webkit-text-stroke: 1px #362418; }
+.reading-stage .cm-page .cm-b { padding: .48cqw .95cqw; border-width: 2px; font-size: clamp(8px, 1.82cqw, 25px); max-width: 90%; max-height: 90%; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.reading-stage .cm-page .cm-b.fx { font-size: clamp(12px, 3.8cqw, 54px); -webkit-text-stroke: 1px #241914; }
 @media (prefers-reduced-motion: reduce) {
   .reading-stage .cm-page > .cm-panel,
   .reading-stage .cm-page > .cm-panel > .cm-art { transition: none; }

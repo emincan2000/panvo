@@ -19,11 +19,18 @@ const map = JSON.parse(html.match(modules)[2]);
 for (const name of Object.keys(map.imports)) map.imports[name] = await data(map.imports[name], 'text/javascript');
 html = html.replace(modules, (_, start, value, end) => start + JSON.stringify(map) + end);
 
-const editor = await read('editor.js');
+let editor = await read('editor.js');
+// Örnek kare görselleri tek dosyaya gömülür; böylece derlenmiş editör ağsız açılır.
+const samples = [...editor.matchAll(/'(\.\/samples\/[\w-]+\.webp)'/g)];
+if (samples.length !== 3) throw new Error('Örnek görsel sayısı 3 değil: ' + samples.length);
+for (const [quoted, path] of samples) {
+  const url = await data(path, 'image/webp');
+  editor = editor.replace(quoted, () => "'" + url + "'");
+}
 html = html.replace('<script type="module" src="./editor.js"></script>', () => '<script type="module">' + editor + '</script>');
 
 const { version } = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
-const out = new URL('dist/Cizgi-Roman-Motoru-v' + version.replace(/\.0$/, '') + '.html', root);
+const out = new URL('dist/Karebeste-v' + version.replace(/\.0$/, '') + '.html', root);
 await mkdir(new URL('dist/', root), { recursive: true });
 await writeFile(out, html);
 console.log(out.pathname);

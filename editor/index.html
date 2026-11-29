@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Çizgi Roman Motoru</title>
+  <link id="playerStyle" rel="stylesheet" href="../player/player.css">
+  <link id="readerStyle" rel="stylesheet" href="./reader.css">
+  <link id="editorStyle" rel="stylesheet" href="./editor.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1><span class="brand-mark" aria-hidden="true"></span>Çizgi Roman Motoru</h1>
+    <label class="project-title">
+      <span>Proje adı</span>
+      <input id="title" type="text" autocomplete="off" placeholder="Adsız proje">
+    </label>
+    <div class="project-actions">
+      <button id="new" type="button">Yeni proje</button>
+      <button id="open" type="button">Proje aç</button>
+      <input id="projectFile" type="file" accept=".json,application/json" hidden>
+      <button id="save" type="button">Kaydet</button>
+      <button id="exportBook" type="button">Okuma kopyası indir</button>
+      <button id="preview" class="primary" type="button">Önizle</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="canvas" aria-labelledby="canvas-heading">
+      <div class="toolbar">
+        <div class="canvas-heading">
+          <h2 id="canvas-heading">Sayfa düzeni <span class="ratio">16:9</span></h2>
+          <div class="page-nav" role="group" aria-label="Sayfa gezintisi">
+            <button id="prevPage" type="button" aria-label="Önceki sayfa" title="Önceki sayfa">‹</button>
+            <span id="pageNumber" aria-live="polite">1 / 1</span>
+            <button id="nextPage" type="button" aria-label="Sonraki sayfa" title="Sonraki sayfa">›</button>
+          </div>
+        </div>
+        <div class="frame-actions" role="group" aria-label="Kareyi düzenle">
+          <button id="earlier" type="button" aria-label="Kareyi öne taşı" title="Kareyi öne taşı">←</button>
+          <button id="later" type="button" aria-label="Kareyi arkaya taşı" title="Kareyi arkaya taşı">→</button>
+          <button id="remove" class="remove" type="button">Kareyi sil</button>
+        </div>
+      </div>
+      <div class="canvas-surface">
+        <div id="stage" class="reading-stage" role="group" aria-label="Çizgi roman sayfası">
+          <div id="board"></div>
+        </div>
+      </div>
+      <div class="filmstrip">
+        <div class="filmstrip-header">
+          <h2>Kareler</h2>
+          <button id="add" class="add" type="button"><span aria-hidden="true">+</span> Kare ekle</button>
+        </div>
+        <div id="strip" role="group" aria-label="Projedeki kareler"></div>
+        <output id="status" aria-live="polite" aria-atomic="true"></output>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-labelledby="selection">
+      <div class="inspector-header">
+        <h2 id="selection">Kare 01</h2>
+      </div>
+      <section class="inspector-section">
+        <h3>Yerleşim</h3>
+        <div class="field-row">
+          <label class="field" for="width">Genişlik
+            <select id="width">
+              <option value="1">1 sütun</option>
+              <option value="2">2 sütun</option>
+              <option value="3">3 sütun</option>
+            </select>
+          </label>
+          <label class="field" for="height">Yükseklik
+            <select id="height">
+              <option value="1">1 satır</option>
+              <option value="2">2 satır</option>
+            </select>
+          </label>
+        </div>
+        <label class="slider">
+          <span>Yakınlaştırma <output id="zoomValue" for="zoom">0%</output></span>
+          <input id="zoom" type="range" min="0" max="50" step="1" value="0">
+        </label>
+      </section>
+      <section class="inspector-section">
+        <h3>Görsel</h3>
+        <div class="file-actions">
+          <label class="file-picker">Görsel seç<input id="imageFile" type="file" accept="image/*" aria-describedby="imageName"></label>
+          <button id="clearImage" class="clear" type="button" aria-label="Görseli kaldır">Kaldır</button>
+        </div>
+        <p id="imageName" class="file-name">Görsel seçilmedi</p>
+      </section>
+      <section class="inspector-section">
+        <h3>Metin</h3>
+        <label class="field" for="kind">Metin türü
+          <select id="kind">
+            <option value="cap">Anlatım</option>
+            <option value="say">Konuşma</option>
+            <option value="think">Düşünce</option>
+            <option value="fx">Efekt</option>
+          </select>
+        </label>
+        <label class="field" for="caption">Kare metni
+          <textarea id="caption" rows="3" placeholder="Metni yaz…"></textarea>
+        </label>
+      </section>
+      <section class="inspector-section">
+        <h3>Ses ve zamanlama</h3>
+        <div class="file-actions">
+          <label class="file-picker">Ses seç<input id="audioFile" type="file" accept="audio/*" aria-describedby="audioName"></label>
+          <button id="clearAudio" class="clear" type="button" aria-label="Sesi kaldır">Kaldır</button>
+        </div>
+        <p id="audioName" class="file-name">Ses seçilmedi</p>
+        <audio id="listen" controls hidden aria-label="Kare sesi"></audio>
+        <label class="slider">
+          <span>Animasyon süresi <output id="durationValue" for="duration">400 ms</output></span>
+          <input id="duration" type="range" min="0" max="2000" step="50" value="400">
+        </label>
+      </section>
+    </aside>
+  </main>
+  <script id="modules" type="importmap">{"imports":{"motor/player":"../player/player.js","motor/project":"./project.mjs","motor/reader":"./reader.js","motor/book":"./book.mjs"}}</script>
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>

@@ -7,10 +7,10 @@ const blank = () => ({ version: 1, title: 'Adsız proje', panels: [makePanel()] 
 let project = blank(), selected = 0, currentPage = 0;
 // Sürgünün pratik aralığı; açılan dosyadaki dışarıda kalan değer o kare için sürgüyü genişletir.
 const slide = Object.fromEntries(['zoom', 'duration'].map(k => [k, [Number(ui[k].max), Number(ui[k].step)]]));
-let dirty = false, busy = 0, playback = null;
+let dirty = false, busy = 0, playback = null, loadGen = 0;
 const number = i => String(i + 1).padStart(2, '0');
 const say = text => { ui.status.textContent = text; };
-const setDirty = value => { dirty = value; if (ui.dirtyDot) ui.dirtyDot.hidden = !dirty; };
+const setDirty = value => { dirty = value; loadGen++; if (ui.dirtyDot) ui.dirtyDot.hidden = !dirty; };
 const allowReplace = () => !dirty || confirm('Kaydedilmemiş değişiklikler var. Açık projeden çıkılsın mı?');
 window.addEventListener('beforeunload', e => {
   if (dirty || busy) { e.preventDefault(); e.returnValue = ''; }
@@ -387,12 +387,14 @@ async function dataUrl(src) {
 
 async function start() {
   setDirty(false); select(0);
+  // Yükleme sürerken yeni/açma/düzenleme/kaydetme olduysa örnek ve hatası onun üstüne yazılmaz.
+  const mine = loadGen;
   try {
     const panels = await Promise.all(SAMPLES.map(async ({ image, ...rest }) =>
       ({ ...makePanel(), ...rest, image: await dataUrl(image) })));
-    if (dirty) return; // Kullanıcı yüklenirken çalışmaya başladıysa örnek onun üstüne yazılmaz.
+    if (loadGen !== mine) return;
     project = { version: 1, title: 'Masa Kurulmadan', panels };
     setDirty(false); select(0);
-  } catch { say('Boş projeye bir görsel ekleyerek başlayabilirsiniz.'); }
+  } catch { if (loadGen === mine) say('Boş projeye bir görsel ekleyerek başlayabilirsiniz.'); }
 }
 start();

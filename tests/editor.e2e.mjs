@@ -2,10 +2,11 @@
 //   npm run build && npm run test:e2e [-- dist/Karebeste-v0.1.1.html]
 // Test görseli ve sesi burada üretilir. Başka dosya denemek için: CRM_IMAGE=... CRM_AUDIO=...
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, basename } from 'node:path';
+import { join, resolve, basename, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { deflateSync, crc32 } from 'node:zlib';
 
@@ -45,6 +46,7 @@ if (!process.env.CRM_IMAGE) await writeFile(image, png(320, 180, [40, 90, 180]))
 await writeFile(image2, png(320, 180, [220, 120, 40]));
 if (!process.env.CRM_AUDIO) await writeFile(audio, wav());
 
+const SAMPLE_COUNT = 3;
 const check = (ok, msg) => { if (!ok) throw new Error(msg); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const env = { ...process.env }; delete env.LD_LIBRARY_PATH;
@@ -91,7 +93,7 @@ try {
   }
 
   const problems = [];
-  async function open(url, label) {
+  async function open(url, label, online = false) {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
     listeners.add(m => {
@@ -100,10 +102,10 @@ try {
       if (m.method === 'Runtime.exceptionThrown') problems.push(label + ': ' + m.params.exceptionDetails.exception?.description);
       if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push(label + ': ' + JSON.stringify(m.params.args.map(a => a.value)));
       const u = m.method === 'Network.requestWillBeSent' && m.params.request.url;
-      if (u && !/^(data|blob|file|about):/.test(u)) problems.push(label + ' ağ isteği: ' + u);
+      if (u && !online && !/^(data|blob|file|about):/.test(u)) problems.push(label + ' ağ isteği: ' + u);
     });
     for (const d of ['Page', 'Runtime', 'Network', 'DOM']) await send(d + '.enable', {}, s);
-    await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, s);
+    if (!online) await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, s);
     await send('Page.navigate', { url }, s);
     const page = {
       async eval(expr) {
@@ -247,6 +249,31 @@ try {
   await rd.shot('reader-360.png');
   await rd.eval(`btn.click(); true`);
   await rd.until(`st() === 'Durduruldu' && btn.textContent === 'Yeniden oku' && !document.querySelector('main .cm-page')`, 'okuma durmadı');
+
+  // Kaynak kipi: örnek WebP'ler geç gelirken açılan yeni proje ezilmemeli, yükleme hatası da sonraki işe yazılmamalı.
+  const held = [], types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' };
+  const server = createServer(async (req, res) => {
+    const path = join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+    if (!path.startsWith(root)) return res.writeHead(403).end();
+    const body = await readFile(path).catch(() => null);
+    const reply = (ok = body) => ok ? res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }).end(body) : res.writeHead(404).end();
+    if (path.endsWith('.webp')) held.push(reply); else reply();
+  }).listen(0, '127.0.0.1');
+  try {
+    await new Promise(r => server.once('listening', r));
+    for (const ok of [true, false]) {
+      held.length = 0;
+      const src = await open(`http://127.0.0.1:${server.address().port}/editor/`, 'kaynak', true);
+      for (let i = 0; held.length < SAMPLE_COUNT; i++) { check(i < 200, 'kaynak: örnek görseller istenmedi'); await sleep(50); }
+      await src.eval(`document.getElementById('new').click(); true`);
+      await src.until(`document.getElementById('status').textContent === 'Yeni proje açıldı.'`, 'kaynak: yeni proje açılmadı');
+      held.forEach(reply => reply(ok || null));
+      await sleep(500);
+      check(await src.eval(`document.getElementById('title').value === 'Adsız proje' && document.getElementById('strip').children.length === 1
+        && document.getElementById('status').textContent === 'Yeni proje açıldı.' && document.getElementById('dirtyDot').hidden`),
+        'kaynak: geç gelen örnek ' + (ok ? 'yeni projeyi ezdi' : 'hatası yeni projeye yazıldı'));
+    }
+  } finally { server.close(); }
 
   check(!problems.length, 'Sorunlar:\n' + problems.join('\n'));
   console.log('Uçtan uca: geçti', shots === work ? '' : '(ekran görüntüleri ' + shots + ')');

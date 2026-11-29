@@ -1,5 +1,5 @@
 // Uçtan uca: tek dosyalık editör ve indirilen okuma kopyası, çevrimdışı ve ayrı Chromium profilinde.
-//   npm run build && npm run test:e2e [-- dist/Karebeste-v0.1.1.html]
+//   npm run build && npm run test:e2e [-- dist/Panvo-v0.2.0.html]
 // Test görseli ve sesi burada üretilir. Başka dosya denemek için: CRM_IMAGE=... CRM_AUDIO=...
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -12,8 +12,8 @@ import { deflateSync, crc32 } from 'node:zlib';
 
 const root = new URL('../', import.meta.url).pathname;
 const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-const editorFile = resolve(process.argv[2] || join(root, 'dist/Karebeste-v' + version.replace(/\.0$/, '') + '.html'));
-const work = await mkdtemp(join(tmpdir(), 'karebeste-e2e-'));
+const editorFile = resolve(process.argv[2] || join(root, 'dist/Panvo-v' + version + '.html'));
+const work = await mkdtemp(join(tmpdir(), 'panvo-e2e-'));
 const shots = process.env.CRM_SHOTS || work;
 const profile = join(work, 'profile'), downloads = join(work, 'downloads');
 await mkdir(join(work, 'editor')); await mkdir(join(work, 'reader')); await mkdir(downloads);
@@ -202,6 +202,28 @@ try {
     const resaved = await download(() => ed.eval(`ui('save').click()`));
     check(resaved.text === text, 'eski dosya kayıpsız kaydedilmedi: ' + zoom);
   }
+  // MCP sunucusunun yazdığı proje editörde Aç ile açılmalı ve aynen kaydedilmeli.
+  {
+    const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+    const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js');
+    const ws = join(work, 'mcp');
+    await mkdir(ws);
+    await copyFile(image, join(ws, basename(image)));
+    await copyFile(audio, join(ws, basename(audio)));
+    const mcp = new Client({ name: 'panvo-e2e', version: '1' });
+    await mcp.connect(new StdioClientTransport({ command: process.execPath, args: [join(root, 'mcp/server.mjs'), ws], stderr: 'pipe' }));
+    const r = await mcp.callTool({ name: 'create_project', arguments: { path: 'mcp.cizgiroman.json', title: 'MCP kitabı',
+      panels: [{ text: 'Uzaktan yazıldı.', kind: 'say', width: 2, image: basename(image), audio: basename(audio) }] } });
+    await mcp.close();
+    check(!r.isError, 'MCP projesi oluşmadı: ' + r.content[0].text);
+    const mcpFile = join(ws, 'mcp.cizgiroman.json');
+    await ed.file('#projectFile', mcpFile);
+    await ed.until(`st() === 'Proje açıldı.' && ui('title').value === 'MCP kitabı'`, 'MCP projesi açılmadı');
+    check(await ed.eval(`ui('caption').value + '|' + ui('imageName').textContent + '|' + ui('listen').src.slice(0, 11)`)
+      === `Uzaktan yazıldı.|${basename(image)}|data:audio/`, 'MCP projesi formda yanlış');
+    const mcpSaved = await download(() => ed.eval(`ui('save').click()`));
+    check(mcpSaved.text === await readFile(mcpFile, 'utf8'), 'MCP projesi editörde kayıpsız kaydedilmedi');
+  }
   // Asıl projeye dönünce sürgü yine pratik aralıkta.
   await ed.file('#projectFile', projectPath);
   await ed.until(`st() === 'Proje açıldı.' && ui('title').value === 'Deneme kitabı'`, 'asıl proje geri açılmadı');
@@ -280,5 +302,5 @@ try {
 } finally {
   ws?.close();
   if (chrome.exitCode === null) { chrome.kill(); await new Promise(r => chrome.once('exit', r)); }
-  if (!process.env.CRM_SHOTS) await rm(work, { recursive: true, force: true });
+  if (!process.env.CRM_SHOTS) await rm(work, { recursive: true, force: true, maxRetries: 5 }); // Chromium alt süreçleri profile geç yazabilir
 }

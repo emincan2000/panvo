@@ -25,7 +25,7 @@ export async function buildBook(project) {
     const el = document.getElementById(id);
     return el.tagName === 'STYLE' ? el.textContent : load(el.href);
   }));
-  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karebeste</title><style>
+  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panvo</title><style>
   ${styles.join('\n')}
   *,*::before,*::after{box-sizing:border-box}
   html{background:#111318;color:#f3ede4}

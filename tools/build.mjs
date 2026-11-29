@@ -30,7 +30,7 @@ for (const [quoted, path] of samples) {
 html = html.replace('<script type="module" src="./editor.js"></script>', () => '<script type="module">' + editor + '</script>');
 
 const { version } = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
-const out = new URL('dist/Karebeste-v' + version.replace(/\.0$/, '') + '.html', root);
+const out = new URL('dist/Panvo-v' + version + '.html', root);
 await mkdir(new URL('dist/', root), { recursive: true });
 await writeFile(out, html);
 console.log(out.pathname);

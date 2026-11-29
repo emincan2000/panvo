@@ -1,8 +1,8 @@
 {
-  "name": "karebeste",
-  "version": "0.1.1",
+  "name": "panvo",
+  "version": "0.2.0",
   "private": true,
-  "description": "Görsellerini, konuşma balonlarını ve ses kayıtlarını etkileşimli bir çizgi romana dönüştür. Çevrimdışı düzenle, tek HTML dosyası olarak paylaş.",
+  "description": "Create interactive comics from images, captions, and sound. Edit offline, share a single HTML file, or build projects with an AI assistant over MCP.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
@@ -10,5 +10,11 @@
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/editor.e2e.mjs"
   },
-  "engines": { "node": ">=22.2" }
+  "engines": {
+    "node": ">=22.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
 }

@@ -25,7 +25,11 @@ export async function buildBook(project) {
     const el = document.getElementById(id);
     return el.tagName === 'STYLE' ? el.textContent : load(el.href);
   }));
-  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panvo</title><style>
+  const licenseEl = document.getElementById('license');
+  const license = licenseEl.tagName === 'SCRIPT' ? licenseEl.textContent : await load(licenseEl.href);
+  // Lisansın 1. maddesi: üründe kullanılınca bu atıf belgede yer almalı.
+  const credit = license.match(/^\s*(Portions Copyright .+)$/m)[1];
+  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panvo</title><script type="text/plain" id="license">${license}</script><style>
   ${styles.join('\n')}
   *,*::before,*::after{box-sizing:border-box}
   html{background:#111318;color:#f3ede4}
@@ -38,8 +42,9 @@ export async function buildBook(project) {
   button:focus-visible{outline:2px solid #ffb19b;outline-offset:3px}
   main{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:linear-gradient(155deg,#faf3e5,#ede2cb);box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 0 1px rgba(255,248,236,.14)}
   p{margin:0;color:#b8bcc8;font-size:.92rem;font-variant-numeric:tabular-nums}
+  footer{color:#868b98;font-size:.78rem;text-align:center;overflow-wrap:anywhere}
   </style>
-  <header><h1></h1><button type="button">Oku</button></header><main id="stage" class="reading-stage" aria-label="Çizgi roman"></main><p role="status">Kareye dokunarak veya sağ okla ilerleyebilirsin.</p>
+  <header><h1></h1><button type="button">Oku</button></header><main id="stage" class="reading-stage" aria-label="Çizgi roman"></main><p role="status">Kareye dokunarak veya sağ okla ilerleyebilirsin.</p><footer><small>Panvo ile hazırlandı. Panvo, zlib-acknowledgement lisansıyla: ${credit}</small></footer>
   <script type="application/json" id="project">${data}</script><script type="importmap">${json({imports})}</script>
   <script type="module">
   import {readComic} from 'motor/reader';

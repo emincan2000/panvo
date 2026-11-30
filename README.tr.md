@@ -10,7 +10,7 @@ Panvo tarayıcıda çalışır; kurulum, hesap ya da internet bağlantısı iste
 
 ## İndirme ve kullanma
 
-[Sürümler](https://github.com/emincan2000/panvo/releases) sayfasından `Panvo-v0.2.0.html` dosyasını indirin. Dosya tek başına çalışır, yanında başka bir şey gerekmez. Bilgisayarda çift tıklayarak, telefonda dosya yöneticisinden tarayıcıyla açabilirsiniz. Güncel Chrome, Edge, Firefox ve Safari'de çalışması hedeflenir.
+[Sürümler](https://github.com/emincan2000/panvo/releases) sayfasından `Panvo-v0.2.1.html` dosyasını indirin. Dosya tek başına çalışır, yanında başka bir şey gerekmez. Bilgisayarda çift tıklayarak, telefonda dosya yöneticisinden tarayıcıyla açabilirsiniz. Güncel Chrome, Edge, Firefox ve Safari'de çalışması hedeflenir.
 
 Düzenleyici açıldığında üç kareden oluşan Masa Kurulmadan adlı örnek proje gelir. Görselleri dosyanın içine gömülüdür, hiçbir karesinde ses yoktur. Yeni düğmesiyle boş bir projeye geçebilirsiniz.
 
@@ -97,7 +97,7 @@ Node.js 22.2 veya üstü gerekir. Editör ve derleme bağımlılık kullanmaz; M
 
 ```sh
 npm ci              # MCP SDK ve zod, package-lock.json'daki sürümlerle
-npm run build       # dist/Panvo-v0.2.0.html dosyasını üretir
+npm run build       # dist/Panvo-v0.2.1.html dosyasını üretir
 npm test            # proje modeli ve MCP sunucusu testleri
 npm run test:e2e    # derlenmiş dosyayla uçtan uca test
 ```
@@ -143,4 +143,14 @@ Proje `version: 1`, `title` ve `panels` alanlarından oluşan bir JSON nesnesidi
 
 ## Lisans
 
-Bu depo için bir açık kaynak lisansı verilmemiştir. Tüm hakları saklıdır.
+Panvo, [zlib/libpng Lisansı (Atıf Şartlı)](LICENSE) (SPDX: `zlib-acknowledgement`) ile lisanslanmıştır, Copyright (c) 2026 emincan2000 (Panvo). Herkes ticari kullanım dahil her amaçla kullanabilir, değiştirebilir ve yeniden dağıtabilir. Şartlar şunlardır:
+
+- Panvo'yu bir üründe kullanırsanız ürünün belgelerinde (örneğin emeği geçenler ya da hakkında sayfasında) şu atıf yer almalıdır: `Portions Copyright (c) 2026 emincan2000 (Panvo)`.
+- Özgün yazılımı sizin yazdığınızı iddia etmeyin. Değiştirilmiş sürümler değiştirildiği açıkça belirtilerek dağıtılmalıdır.
+- Lisans bildirimi kaynak dağıtımlarından çıkarılamaz.
+
+Lisans kendiliğinden eklenir. İndirilen düzenleyici lisansın tam metnini dosyanın içinde taşır ve atıfı sayfanın altında gösterir. Okuyucuya gönder ile üretilen her okuma kopyası Panvo'nun oynatıcı kodunu içerdiği için o da lisansın tam metnini taşır ve atıfı çizgi romanın altında gösterir. MCP ile hazırlanan projeler aynı `.cizgiroman.json` dosyalarıdır; okuma kopyaları düzenleyicide üretilir ve aynı bildirimi alır. Dosyayı paylaşırken bunları kaldırmayın.
+
+Lisansın kapsamı bu depodaki Panvo motorudur: oynatıcı, düzenleyici, okuyucu, okuma kopyası üreticisi, MCP sunucusu, derleme aracı ve testler. Panvo ile yaptığınız çizgi romanlar (görselleriniz, metinleriniz ve sesleriniz) sizindir; Panvo bunlar üzerinde hak iddia etmez. `npm ci` ile kurulan MCP SDK ve zod gibi üçüncü taraf bağımlılıklar kendi lisanslarına tabidir.
+
+Örnek projenin `editor/samples/` altındaki üç görseli (`docs/panvo.webp` ekran görüntüsünde de görünür) emincan2000'in Filth oyunundan alınmıştır. Bu görseller Panvo ile birlikte, onun örnek projesi olarak yukarıdaki lisansla kopyalanabilir, değiştirilebilir ve dağıtılabilir. Bu izin Filth oyununun kendisini, oyunun diğer görsellerini, seslerini, metinlerini ya da adını kapsamaz.

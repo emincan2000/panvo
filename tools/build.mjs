@@ -14,6 +14,11 @@ for (const [tag, id, path] of html.matchAll(/<link id="([^"]+)" rel="stylesheet"
   const css = await read(path);
   html = html.replace(tag, () => '<style id="' + id + '">' + css + '</style>');
 }
+// Lisans metni dosyanın içinde taşınır; okuma kopyası da buradan alır.
+const license = await readFile(new URL('LICENSE', root), 'utf8');
+const licenseTag = '<link id="license" rel="license" href="../LICENSE">';
+if (!html.includes(licenseTag) || license.includes('</')) throw new Error('Lisans gömülemedi');
+html = html.replace(licenseTag, () => '<script type="text/plain" id="license">' + license + '</script>');
 const modules = /(<script id="modules" type="importmap">)([^<]+)(<\/script>)/;
 const map = JSON.parse(html.match(modules)[2]);
 for (const name of Object.keys(map.imports)) map.imports[name] = await data(map.imports[name], 'text/javascript');

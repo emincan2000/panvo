@@ -10,7 +10,7 @@ Panvo runs in the browser. It needs no installation, account, or internet connec
 
 ## Download and use
 
-Download `Panvo-v0.2.0.html` from the [Releases](https://github.com/emincan2000/panvo/releases) page. The file works on its own and needs nothing next to it. Open it with a double click on a computer, or from the file manager in a browser on a phone. Current Chrome, Edge, Firefox, and Safari are supported targets.
+Download `Panvo-v0.2.1.html` from the [Releases](https://github.com/emincan2000/panvo/releases) page. The file works on its own and needs nothing next to it. Open it with a double click on a computer, or from the file manager in a browser on a phone. Current Chrome, Edge, Firefox, and Safari are supported targets.
 
 The editor opens with a three-panel sample project called Masa Kurulmadan. Its images are embedded in the file and none of its panels has sound. Use Yeni (New) to start an empty project.
 
@@ -97,7 +97,7 @@ Node.js 22.2 or later is required. The editor and the build use no dependencies;
 
 ```sh
 npm ci              # MCP SDK and zod at the versions in package-lock.json
-npm run build       # writes dist/Panvo-v0.2.0.html
+npm run build       # writes dist/Panvo-v0.2.1.html
 npm test            # project model and MCP server tests
 npm run test:e2e    # end-to-end test against the built file
 ```
@@ -143,4 +143,14 @@ A project is a JSON object with `version: 1`, `title`, and `panels`. Images and 
 
 ## License
 
-No open source license is granted for this repository. All rights reserved.
+Panvo is licensed under the [zlib/libpng License with Acknowledgement](LICENSE) (SPDX: `zlib-acknowledgement`), Copyright (c) 2026 emincan2000 (Panvo). Anyone may use it for any purpose, including commercial use, and may change and redistribute it, under these conditions:
+
+- If you use Panvo in a product, the product documentation (for example its credits or about page) must include this acknowledgment: `Portions Copyright (c) 2026 emincan2000 (Panvo)`.
+- Do not claim that you wrote the original software. Changed versions must be clearly marked as changed.
+- Keep the license notice in every source distribution.
+
+This happens on its own. The downloadable editor carries the full license text inside the file and shows the acknowledgment at the bottom of the page. Every reading copy made with Okuyucuya gönder (Send to reader) contains Panvo's player code, so it also carries the full license text and shows the acknowledgment under the comic. Projects built over MCP are the same `.cizgiroman.json` files; their reading copy is made in the editor and gets the same notice. Leave these in place when you share the file.
+
+What the license covers: the Panvo engine in this repository, which is the player, editor, reader, reading copy generator, MCP server, build tool, and tests. The comics you make with Panvo (your images, text, and sounds) belong to you; Panvo claims no rights to them. Third-party dependencies, such as the MCP SDK and zod installed by `npm ci`, keep their own licenses.
+
+The sample project's three images in `editor/samples/` (also shown in `docs/panvo.webp`) come from emincan2000's game Filth. They may be copied, changed, and distributed together with Panvo as its sample project under the license above. This does not license the Filth game itself or any of its other images, sounds, text, or name.

@@ -1,9 +1,9 @@
 {
   "name": "panvo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Create interactive comics from images, captions, and sound. Edit offline, share a single HTML file, or build projects with an AI assistant over MCP.",
-  "license": "UNLICENSED",
+  "license": "zlib-acknowledgement",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",

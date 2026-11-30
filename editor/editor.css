@@ -998,3 +998,11 @@ textarea::placeholder, input::placeholder { color: var(--subtle); }
   .inspector-section:nth-child(even) { border-inline-end: 0; }
   .inspector-section:nth-last-child(2) { border-bottom: 1px solid var(--line); }
 }
+
+.app-credit {
+  padding: .4rem 1rem .6rem;
+  color: var(--muted);
+  font-size: .74rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

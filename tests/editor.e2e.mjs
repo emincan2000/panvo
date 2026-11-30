@@ -1,5 +1,5 @@
 // Uçtan uca: tek dosyalık editör ve indirilen okuma kopyası, çevrimdışı ve ayrı Chromium profilinde.
-//   npm run build && npm run test:e2e [-- dist/Panvo-v0.2.0.html]
+//   npm run build && npm run test:e2e [-- dist/Panvo-v0.2.1.html]
 // Test görseli ve sesi burada üretilir. Başka dosya denemek için: CRM_IMAGE=... CRM_AUDIO=...
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -12,6 +12,8 @@ import { deflateSync, crc32 } from 'node:zlib';
 
 const root = new URL('../', import.meta.url).pathname;
 const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+const license = await readFile(join(root, 'LICENSE'), 'utf8');
+const credit = 'Portions Copyright (c) 2026 emincan2000 (Panvo)';
 const editorFile = resolve(process.argv[2] || join(root, 'dist/Panvo-v' + version + '.html'));
 const work = await mkdtemp(join(tmpdir(), 'panvo-e2e-'));
 const shots = process.env.CRM_SHOTS || work;
@@ -139,6 +141,9 @@ try {
   await ed.until(`document.querySelectorAll('#strip .thumb').length === 3 && !document.querySelector('main').inert`, 'örnek proje açılmadı');
   await ed.eval(`window.set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
     window.ui = id => document.getElementById(id); window.st = () => ui('status').textContent; true`);
+  // Lisans: tam metin dosyada, atıf ekranda.
+  check(await ed.eval(`ui('license').textContent`) === license, 'editörde lisans metni yok');
+  check((await ed.eval(`document.querySelector('.app-credit').textContent`)).includes(credit), 'editörde atıf görünmüyor');
   // Örnek proje: gömülü üç WebP ağsız çözülmeli, hiçbir karede ses olmamalı, kayıtta görseller taşınmalı.
   await ed.until(`ui('title').value === 'Masa Kurulmadan' && ui('board').children.length === 3`, 'örnek proje yüklenmedi');
   check(await ed.eval(`Promise.all([...ui('board').children].map(async tile => {
@@ -248,6 +253,7 @@ try {
   const book = await download(() => ed.eval(`ui('exportBook').click()`));
   check(book.name === 'Deneme kitabı.html', 'kitap adı: ' + book.name);
   const bookPath = join(work, 'reader', 'kitap.html');
+  check(book.text.includes(license), 'okuma kopyasında lisans metni yok');
   await writeFile(bookPath, book.text);
 
   await ed.narrow();
@@ -258,6 +264,7 @@ try {
   // Okuma kopyası ayrı sekmede ve ayrı klasörde, editörden habersiz çalışmalı.
   const rd = await open(pathToFileURL(bookPath).href, 'okuyucu');
   await rd.until(`document.title === 'Deneme kitabı' && document.querySelector('button')`, 'kitap açılmadı');
+  check((await rd.eval(`document.querySelector('footer').textContent`)).includes(credit), 'okuma kopyasında atıf görünmüyor');
   await rd.eval(`window.btn = document.querySelector('button'); window.st = () => document.querySelector('p').textContent; btn.click(); true`);
   await rd.until(`st() === '1 / 2' && btn.textContent === 'Durdur'`, 'okuma başlamadı');
   await rd.until(`document.querySelector('main').innerHTML.includes('data:image/') && document.querySelector('main').textContent.includes('Kapı <b>açıldı</b>.')`, 'ilk sayfa çizilmedi');

@@ -655,7 +655,7 @@ body.is-preview .filmstrip {
   background: rgba(243, 118, 85, .25);
   color: #ffe2d9;
 }
-.add span { font-size: 1.12em; line-height: 1; }
+.add span[aria-hidden] { font-size: 1.12em; line-height: 1; }
 
 #strip {
   display: flex;
@@ -998,6 +998,9 @@ textarea::placeholder, input::placeholder { color: var(--subtle); }
   .inspector-section:nth-child(even) { border-inline-end: 0; }
   .inspector-section:nth-last-child(2) { border-bottom: 1px solid var(--line); }
 }
+
+.app-header .lang-pick { flex: none; width: auto; padding-block: .3rem; font-size: .8rem; }
+@media (max-width: 520px) { .app-header .lang-pick { margin-inline-start: auto; } }
 
 .app-credit {
   padding: .4rem 1rem .6rem;

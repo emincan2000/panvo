@@ -1,5 +1,5 @@
 // Uçtan uca: tek dosyalık editör ve indirilen okuma kopyası, çevrimdışı ve ayrı Chromium profilinde.
-//   npm run build && npm run test:e2e [-- dist/Panvo-v0.2.1.html]
+//   npm run build && npm run test:e2e [-- dist/Panvo-vX.Y.Z.html]
 // Test görseli ve sesi burada üretilir. Başka dosya denemek için: CRM_IMAGE=... CRM_AUDIO=...
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -145,21 +145,29 @@ try {
   check(await ed.eval(`ui('license').textContent`) === license, 'editörde lisans metni yok');
   check((await ed.eval(`document.querySelector('.app-credit').textContent`)).includes(credit), 'editörde atıf görünmüyor');
   // Örnek proje: gömülü üç WebP ağsız çözülmeli, hiçbir karede ses olmamalı, kayıtta görseller taşınmalı.
-  await ed.until(`ui('title').value === 'Masa Kurulmadan' && ui('board').children.length === 3`, 'örnek proje yüklenmedi');
+  await ed.until(`ui('title').value === 'Before the Table Is Set' && ui('board').children.length === 3`, 'örnek proje yüklenmedi');
+  // Varsayılan arayüz İngilizce: görünen metinde ve erişilebilir adlarda Türkçe kalmamalı.
+  check(await ed.eval(`document.documentElement.lang === 'en' && ui('lang').value === 'en'`), 'varsayılan dil İngilizce değil');
+  const leftover = await ed.eval(`[document.body.innerText.replace('Türkçe', ''), ...[...document.querySelectorAll('[title],[aria-label],[placeholder]')]
+    .flatMap(el => ['title', 'aria-label', 'placeholder'].map(a => el.getAttribute(a) || ''))].filter(t => /[çğıöşüÇĞİÖŞÜ]/.test(t))`);
+  check(!leftover.length, 'İngilizce arayüzde Türkçe metin: ' + leftover.join(' | '));
+  check(await ed.eval(`[ui('save').textContent.trim(), ui('exportBook').textContent.trim(), ui('preview').textContent, ui('add').textContent.trim(), ui('selection').textContent, ui('prevPage').ariaLabel].join('|')`)
+    === 'Save project|Export for readers|Preview|+ Add panel|Panel 01|Previous page', 'İngilizce etiketler yanlış');
   check(await ed.eval(`Promise.all([...ui('board').children].map(async tile => {
     const src = getComputedStyle(tile).backgroundImage.slice(5, -2), img = new Image(), r = tile.getBoundingClientRect();
     if (!src.startsWith('data:image/webp;base64,') || r.width < 50 || r.height < 50) return false;
     img.src = src; await img.decode(); return img.naturalWidth >= 1600;
   })).then(ok => ok.every(Boolean))`), 'örnek görseller görünmüyor veya çözülmedi');
-  check(await ed.eval(`!document.querySelector('.tile-audio-dot') && ui('listen').hidden && ui('audioName').textContent === 'Ses seçilmedi'`), 'örnek projede ses var');
+  check(await ed.eval(`!document.querySelector('.tile-audio-dot') && ui('listen').hidden && ui('audioName').textContent === 'No sound selected'`), 'örnek projede ses var');
   const sample = await download(() => ed.eval(`ui('save').click()`));
   const sampleData = JSON.parse(sample.text);
-  check(sample.name === 'Masa Kurulmadan.cizgiroman.json' && sampleData.panels.length === 3, 'örnek proje kaydı: ' + sample.name);
+  check(sample.name === 'Before the Table Is Set.cizgiroman.json' && sampleData.panels.length === 3, 'örnek proje kaydı: ' + sample.name);
   check(sampleData.panels.every(p => p.image.startsWith('data:image/webp;base64,') && p.audio === '' && p.audioName === ''), 'örnek kayıtta görsel/ses yanlış');
   check(sampleData.panels.map(p => p.imageName).join() === 'talim-salonu.webp,sessiz-oda.webp,mumlu-masa.webp', 'örnek görsel adları yanlış');
+  check(sampleData.panels.every(p => p.text && !/[çğıöşüÇĞİÖŞÜ]/.test(p.text)), 'örnek metin İngilizce değil');
   await ed.shot('editor-ornek.png');
   await ed.eval(`ui('new').click()`);
-  await ed.until(`ui('strip').children.length === 1 && st() === 'Yeni proje açıldı.'`, 'yeni proje açılmadı');
+  await ed.until(`ui('strip').children.length === 1 && st() === 'New project started.'`, 'yeni proje açılmadı');
 
   await ed.file('#imageFile', image);
   await ed.until(`ui('imageName').textContent === ${JSON.stringify(basename(image))}`, 'görsel eklenmedi');
@@ -167,13 +175,13 @@ try {
   await ed.until(`ui('audioName').textContent === ${JSON.stringify(basename(audio))} && !ui('listen').hidden`, 'ses eklenmedi');
   await ed.eval(`set('title', 'Deneme kitabı'); set('width', '3'); set('height', '2'); set('kind', 'say');
     set('caption', 'Kapı <b>açıldı</b>.'); set('zoom', '35'); set('duration', '1200'); true`);
-  check(await ed.eval(`ui('zoomValue').value + '|' + ui('durationValue').value`) === '%35|1200 ms', 'sürgü etiketi güncellenmedi');
+  check(await ed.eval(`ui('zoomValue').value + '|' + ui('durationValue').value`) === '35%|1200 ms', 'sürgü etiketi güncellenmedi');
   check(await ed.eval(`ui('board').firstChild.style.gridArea.replaceAll(' ', '')`) === '1/1/3/4', 'kare boyutlanmadı');
   await ed.eval(`ui('add').click(); set('width', '2'); set('kind', 'think'); set('caption', 'İkinci sayfa'); ui('add').click(); set('kind', 'fx'); set('caption', 'Gümm'); true`);
   await ed.file('#imageFile', image2);
   await ed.until(`ui('imageName').textContent === 'turuncu.png'`, 'ikinci görsel eklenmedi');
   check(await ed.eval(`ui('pageNumber').textContent + '|' + ui('board').children.length`) === '2 / 2|2', 'çok sayfa düzeni yanlış');
-  check(await ed.eval(`ui('earlier').click(); ui('selection').textContent`) === 'Kare 02', 'kare taşınmadı');
+  check(await ed.eval(`ui('earlier').click(); ui('selection').textContent`) === 'Panel 02', 'kare taşınmadı');
   await ed.eval(`ui('later').click()`);
 
   const saved = await download(() => ed.eval(`ui('save').click()`));
@@ -187,11 +195,11 @@ try {
   await writeFile(projectPath, saved.text);
 
   await ed.eval(`ui('new').click()`);
-  await ed.until(`ui('strip').children.length === 1 && ui('title').value === 'Adsız proje'`, 'proje kapanmadı');
+  await ed.until(`ui('strip').children.length === 1 && ui('title').value === 'Untitled project'`, 'proje kapanmadı');
   await ed.file('#projectFile', projectPath);
-  await ed.until(`st() === 'Proje açıldı.'`, 'proje açılmadı');
+  await ed.until(`st() === 'Project opened.'`, 'proje açılmadı');
   check(await ed.eval(`['title','width','height','kind','zoom','duration','caption'].map(k => ui(k).value).join('|') + '|' + ui('zoomValue').value + '|' + ui('imageName').textContent + '|' + ui('listen').src.slice(0, 11)`)
-    === `Deneme kitabı|3|2|say|35|1200|Kapı <b>açıldı</b>.|%35|${basename(image)}|data:audio/`, 'açılan proje formu yanlış');
+    === `Deneme kitabı|3|2|say|35|1200|Kapı <b>açıldı</b>.|35%|${basename(image)}|data:audio/`, 'açılan proje formu yanlış');
   const again = await download(() => ed.eval(`ui('save').click()`));
   check(again.text === saved.text, 'kaydet-aç-kaydet aynı dosyayı vermedi');
 
@@ -201,9 +209,9 @@ try {
     const text = JSON.stringify({ ...data, title: 'Eski', panels: [{ ...p0, zoom, duration }] }, null, 2);
     await writeFile(odd, text);
     await ed.file('#projectFile', odd);
-    await ed.until(`st() === 'Proje açıldı.' && ui('title').value === 'Eski'`, 'eski dosya açılmadı: ' + zoom);
+    await ed.until(`st() === 'Project opened.' && ui('title').value === 'Eski'`, 'eski dosya açılmadı: ' + zoom);
     check(await ed.eval(`[ui('zoom').value, ui('duration').value, ui('zoomValue').value, ui('durationValue').value].join('|')`)
-      === `${zoom}|${duration}|%${zoom}|${duration} ms`, 'eski değer formda yanlış: ' + zoom);
+      === `${zoom}|${duration}|${zoom}%|${duration} ms`, 'eski değer formda yanlış: ' + zoom);
     const resaved = await download(() => ed.eval(`ui('save').click()`));
     check(resaved.text === text, 'eski dosya kayıpsız kaydedilmedi: ' + zoom);
   }
@@ -223,7 +231,7 @@ try {
     check(!r.isError, 'MCP projesi oluşmadı: ' + r.content[0].text);
     const mcpFile = join(ws, 'mcp.cizgiroman.json');
     await ed.file('#projectFile', mcpFile);
-    await ed.until(`st() === 'Proje açıldı.' && ui('title').value === 'MCP kitabı'`, 'MCP projesi açılmadı');
+    await ed.until(`st() === 'Project opened.' && ui('title').value === 'MCP kitabı'`, 'MCP projesi açılmadı');
     check(await ed.eval(`ui('caption').value + '|' + ui('imageName').textContent + '|' + ui('listen').src.slice(0, 11)`)
       === `Uzaktan yazıldı.|${basename(image)}|data:audio/`, 'MCP projesi formda yanlış');
     const mcpSaved = await download(() => ed.eval(`ui('save').click()`));
@@ -231,7 +239,7 @@ try {
   }
   // Asıl projeye dönünce sürgü yine pratik aralıkta.
   await ed.file('#projectFile', projectPath);
-  await ed.until(`st() === 'Proje açıldı.' && ui('title').value === 'Deneme kitabı'`, 'asıl proje geri açılmadı');
+  await ed.until(`st() === 'Project opened.' && ui('title').value === 'Deneme kitabı'`, 'asıl proje geri açılmadı');
   check(await ed.eval(`[ui('zoom').max, ui('zoom').step, ui('duration').max, ui('duration').step].join()`) === '50,1,2000,50', 'sürgü aralığı geri dönmedi');
 
   // Sürüm 1 sınırı dışındaki değerler projeyi bozmadan reddedilmeli.
@@ -239,26 +247,53 @@ try {
     const bad = join(work, key + '.cizgiroman.json');
     await writeFile(bad, JSON.stringify({ ...data, title: 'Taşkın', panels: [{ ...p0, [key]: value }] }));
     await ed.file('#projectFile', bad);
-    await ed.until(`st().includes(${JSON.stringify(key)})`, async () => `${key}=${value} reddedilmedi: ` + await ed.eval(`st()`), 3000);
+    await ed.until(`st().includes(${JSON.stringify(key)}) && st().includes('must be')`, async () => `${key}=${value} reddedilmedi: ` + await ed.eval(`st()`), 3000);
     check(await ed.eval(`ui('title').value`) === 'Deneme kitabı', 'reddedilen dosya projeyi değiştirdi');
   }
 
   // Editör önizlemesi: oynarken form kilitli, durdurunca geri açılır.
   await ed.eval(`ui('preview').click()`);
-  await ed.until(`st().startsWith('Önizleme · Sayfa 1') && ui('board').hidden`, 'önizleme başlamadı');
-  check(await ed.eval(`document.querySelector('.inspector').inert && ui('save').disabled && ui('add').disabled && ui('preview').textContent === 'Durdur'`), 'önizlemede form açık');
+  await ed.until(`st().startsWith('Preview · Page 1') && ui('board').hidden`, 'önizleme başlamadı');
+  check(await ed.eval(`document.querySelector('.inspector').inert && ui('save').disabled && ui('add').disabled && ui('preview').textContent === 'Stop' && ui('lang').disabled`), 'önizlemede form açık');
   await ed.eval(`ui('preview').click()`);
-  await ed.until(`st() === 'Önizleme durduruldu.' && !ui('board').hidden && !ui('save').disabled`, 'önizleme durmadı');
+  await ed.until(`st() === 'Preview stopped.' && ui('preview').textContent === 'Preview' && !ui('board').hidden && !ui('save').disabled`, 'önizleme durmadı');
 
   const book = await download(() => ed.eval(`ui('exportBook').click()`));
   check(book.name === 'Deneme kitabı.html', 'kitap adı: ' + book.name);
   const bookPath = join(work, 'reader', 'kitap.html');
   check(book.text.includes(license), 'okuma kopyasında lisans metni yok');
+  check(book.text.startsWith('<!doctype html><html lang="en">') && book.text.includes('>Read</button>') && book.text.includes('Made with Panvo.'), 'okuma kopyası İngilizce değil');
   await writeFile(bookPath, book.text);
+
+  // Türkçe: arayüz anında değişir, proje ve kirli durumu değişmez, okuma kopyası Türkçe çıkar.
+  await ed.eval(`ui('lang').value = 'tr'; ui('lang').dispatchEvent(new Event('change')); true`);
+  check(await ed.eval(`[document.documentElement.lang, ui('save').textContent.trim(), ui('exportBook').textContent.trim(), ui('preview').textContent, ui('selection').textContent,
+    ui('prevPage').ariaLabel, ui('zoomValue').value, ui('kind').selectedOptions[0].text, ui('title').value].join('|')`)
+    === 'tr|Projeyi kaydet|Okuyucuya gönder|Önizle|Kare 01|Önceki sayfa|%35|Konuşma|Deneme kitabı', 'Türkçe arayüz yanlış');
+  const trBook = await download(() => ed.eval(`ui('exportBook').click()`));
+  check(trBook.name === 'Deneme kitabı.html' && trBook.text.startsWith('<!doctype html><html lang="tr">') && trBook.text.includes('>Oku</button>')
+    && trBook.text.includes('Panvo ile hazırlandı.') && trBook.text.includes(license) && trBook.text.includes(credit), 'Türkçe okuma kopyası yanlış');
+  check(await ed.eval(`st()`) === 'Okuyucu için tek HTML dosyası indirildi.', 'Türkçe durum iletisi yanlış');
+  const trBookPath = join(work, 'reader', 'kitap-tr.html');
+  await writeFile(trBookPath, trBook.text);
+  {
+    const tr = await open(pathToFileURL(trBookPath).href, 'Türkçe okuyucu');
+    await tr.until(`document.querySelector('button')?.textContent === 'Oku'`, 'Türkçe kitap açılmadı');
+    await tr.eval(`window.btn = document.querySelector('button'); window.st = () => document.querySelector('p').textContent; btn.click(); true`);
+    await tr.until(`st() === '1 / 2' && btn.textContent === 'Durdur'`, 'Türkçe okuma başlamadı');
+    await tr.eval(`btn.click(); true`);
+    await tr.until(`st() === 'Durduruldu' && btn.textContent === 'Yeniden oku'`, 'Türkçe okuma durmadı');
+    // Seçim bu tarayıcıda kalır: yeni editör sekmesi Türkçe ve Türkçe örnekle açılır.
+    const ed2 = await open(pathToFileURL(join(work, 'editor/editor.html')).href, 'editör 2');
+    await ed2.until(`document.documentElement.lang === 'tr' && document.getElementById('title').value === 'Masa Kurulmadan'`, 'dil seçimi hatırlanmadı');
+    await ed2.eval(`const l = document.getElementById('lang'); l.value = 'en'; l.dispatchEvent(new Event('change')); true`);
+  }
+  await ed.eval(`ui('lang').value = 'en'; ui('lang').dispatchEvent(new Event('change')); true`);
+  check(await ed.eval(`ui('preview').textContent + '|' + document.documentElement.lang`) === 'Preview|en', 'İngilizceye dönmedi');
 
   await ed.narrow();
   await ed.until(`document.documentElement.scrollWidth <= innerWidth`, 'editör dar ekranda yatay taşıyor');
-  check(await ed.eval(`['save','preview','add','zoom','caption'].every(id => { const r = ui(id).getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; })`), 'dar ekranda düğme dışarıda');
+  check(await ed.eval(`['save','preview','add','zoom','caption','lang'].every(id => { const r = ui(id).getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; })`), 'dar ekranda düğme dışarıda');
   await ed.shot('editor-360.png');
 
   // Okuma kopyası ayrı sekmede ve ayrı klasörde, editörden habersiz çalışmalı.
@@ -266,18 +301,18 @@ try {
   await rd.until(`document.title === 'Deneme kitabı' && document.querySelector('button')`, 'kitap açılmadı');
   check((await rd.eval(`document.querySelector('footer').textContent`)).includes(credit), 'okuma kopyasında atıf görünmüyor');
   await rd.eval(`window.btn = document.querySelector('button'); window.st = () => document.querySelector('p').textContent; btn.click(); true`);
-  await rd.until(`st() === '1 / 2' && btn.textContent === 'Durdur'`, 'okuma başlamadı');
+  await rd.until(`st() === '1 / 2' && btn.textContent === 'Stop'`, 'okuma başlamadı');
   await rd.until(`document.querySelector('main').innerHTML.includes('data:image/') && document.querySelector('main').textContent.includes('Kapı <b>açıldı</b>.')`, 'ilk sayfa çizilmedi');
   check(await rd.eval(`!document.querySelector('main b')`), 'metin HTML olarak işlendi');
   await rd.until(`st() === '2 / 2'`, 'ikinci sayfaya geçmedi', 30000);
-  await rd.until(`st() === 'Son' && btn.textContent === 'Yeniden oku'`, 'kitap bitmedi', 30000);
+  await rd.until(`st() === 'The end' && btn.textContent === 'Read again'`, 'kitap bitmedi', 30000);
   await rd.narrow();
   await rd.eval(`btn.click(); true`);
   await rd.until(`st() === '1 / 2'`, 'yeniden okuma başlamadı');
   await rd.until(`document.documentElement.scrollWidth <= innerWidth && document.querySelector('main').getBoundingClientRect().right <= innerWidth`, 'kitap dar ekranda taşıyor');
   await rd.shot('reader-360.png');
   await rd.eval(`btn.click(); true`);
-  await rd.until(`st() === 'Durduruldu' && btn.textContent === 'Yeniden oku' && !document.querySelector('main .cm-page')`, 'okuma durmadı');
+  await rd.until(`st() === 'Stopped' && btn.textContent === 'Read again' && !document.querySelector('main .cm-page')`, 'okuma durmadı');
 
   // Kaynak kipi: örnek WebP'ler geç gelirken açılan yeni proje ezilmemeli, yükleme hatası da sonraki işe yazılmamalı.
   const held = [], types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' };
@@ -295,11 +330,11 @@ try {
       const src = await open(`http://127.0.0.1:${server.address().port}/editor/`, 'kaynak', true);
       for (let i = 0; held.length < SAMPLE_COUNT; i++) { check(i < 200, 'kaynak: örnek görseller istenmedi'); await sleep(50); }
       await src.eval(`document.getElementById('new').click(); true`);
-      await src.until(`document.getElementById('status').textContent === 'Yeni proje açıldı.'`, 'kaynak: yeni proje açılmadı');
+      await src.until(`document.getElementById('status').textContent === 'New project started.'`, 'kaynak: yeni proje açılmadı');
       held.forEach(reply => reply(ok || null));
       await sleep(500);
-      check(await src.eval(`document.getElementById('title').value === 'Adsız proje' && document.getElementById('strip').children.length === 1
-        && document.getElementById('status').textContent === 'Yeni proje açıldı.' && document.getElementById('dirtyDot').hidden`),
+      check(await src.eval(`document.getElementById('title').value === 'Untitled project' && document.getElementById('strip').children.length === 1
+        && document.getElementById('status').textContent === 'New project started.' && document.getElementById('dirtyDot').hidden`),
         'kaynak: geç gelen örnek ' + (ok ? 'yeni projeyi ezdi' : 'hatası yeni projeye yazıldı'));
     }
   } finally { server.close(); }

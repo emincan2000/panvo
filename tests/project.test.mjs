@@ -101,3 +101,14 @@ test('layout 3x2 ızgarada sırayla ve çakışmasız yerleştirir', () => {
     }
   }
 });
+
+test('doğrulama iletileri varsayılan Türkçe, editör için İngilizce', () => {
+  const cases = [['x', /Geçersiz JSON/, /Invalid JSON/], [proj([panel({ zoom: 101 })]), /Panel 1: zoom 0..100 aralığında olmalı/, /Panel 1: zoom must be from 0 to 100/],
+    [proj([panel({ width: 4 })]), /tam sayı/, /whole number from 1 to 3/], [proj([panel()], { version: 2 }), /Desteklenmeyen sürüm/, /Unsupported version/],
+    [proj([panel({ kind: 'yell' })]), /kind cap\/say\/think\/fx olmalı/, /kind must be cap\/say\/think\/fx/]];
+  for (const [text, tr, en] of cases) {
+    assert.throws(() => parseProject(text), tr);
+    assert.throws(() => parseProject(text, 'tr'), tr);
+    assert.throws(() => parseProject(text, 'en'), en);
+  }
+});

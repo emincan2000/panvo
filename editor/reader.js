@@ -4,8 +4,12 @@ import { layoutPages } from 'motor/project';
 // 1-sample silent PCM WAV to bless a reused Audio element during the user's play gesture on mobile browsers.
 const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
 const LOAD_TIMEOUT = 5000;
+const MESSAGES = {
+  blocked: 'The browser blocked automatic sound; tap the page to turn sound on.',
+  failed: 'This sound cannot be played in this browser.',
+};
 
-function createVoicePlayer(stage, signal, onError) {
+function createVoicePlayer(stage, signal, onError, messages) {
   const audio = new Audio();
   audio.preload = 'auto';
   let playToken = 0;
@@ -78,9 +82,9 @@ function createVoicePlayer(stage, signal, onError) {
         }
         if (err?.name === 'NotAllowedError') {
           unlocked = false;
-          onError?.('Tarayıcı otomatik sesi engelledi; sesi açmak için sayfaya dokunun.');
+          onError?.(messages.blocked);
         } else {
-          onError?.('Bu ses tarayıcıda oynatılamadı.');
+          onError?.(messages.failed);
         }
         finish(false);
       };
@@ -121,12 +125,12 @@ function createVoicePlayer(stage, signal, onError) {
   return { speak, stop, dispose };
 }
 
-export async function readComic(stage, project, { signal, onPage, onError, from = 0, timings } = {}) {
+export async function readComic(stage, project, { signal, onPage, onError, from = 0, timings, messages = MESSAGES } = {}) {
   if (signal?.aborted) return 'skipped';
   const pages = layoutPages(project.panels);
   const start = Math.max(0, from | 0);
   const hasAudio = pages.slice(start).some(page => page.some(({ index }) => Boolean(project.panels[index]?.audio)));
-  const voice = hasAudio ? createVoicePlayer(stage, signal, onError) : null;
+  const voice = hasAudio ? createVoicePlayer(stage, signal, onError, messages) : null;
   try {
     for (let i = start; i < pages.length; i++) {
       if (signal?.aborted) return 'skipped';

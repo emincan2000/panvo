@@ -2,34 +2,66 @@
 
 [English](README.md) | Türkçe
 
-Görsel, metin ve sesle etkileşimli çizgi romanlar oluştur. Çevrimdışı düzenle, tek bir HTML dosyası paylaş veya MCP üzerinden bir yapay zekâ asistanıyla proje hazırla.
+Görsellerinizden, metinlerinizden ve seslerinizden tarayıcıda etkileşimli çizgi roman hazırlayın. Panvo tek bir HTML dosyasıdır: kurulum, hesap ya da internet bağlantısı istemez. Bitirdiğiniz çizgi romanı herkesin açabileceği tek bir HTML dosyası olarak paylaşırsınız.
 
-Panvo tarayıcıda çalışır; kurulum, hesap ya da internet bağlantısı istemez. Karelere görsel, metin ve ses eklersiniz; kareler sayfaya dizilir ve sırayla, yakınlaştırma ve balonlarla oynatılır.
+**[Panvo v0.3.0'ı indir](https://github.com/emincan2000/panvo/releases/download/v0.3.0/Panvo-v0.3.0.html)** (tek HTML dosyası, yaklaşık 520 KB, internetsiz çalışır) · [Tüm sürümler](https://github.com/emincan2000/panvo/releases)
 
-![Panvo düzenleyicisi ve örnek proje](docs/panvo.webp)
+Arayüz İngilizce açılır. Sağ üstteki dil menüsünden Türkçeyi seçin; seçim o tarayıcıda hatırlanır ve okuma kopyaları da aynı dille çıkar. Aşağıda düğme adları Türkçe arayüzdeki gibidir.
 
-## İndirme ve kullanma
+![Panvo düzenleyicisinde kare seçme, metni düzenleme, yakınlaştırmayı artırma ve sayfayı önizleme](docs/panvo-demo.gif)
 
-[Sürümler](https://github.com/emincan2000/panvo/releases) sayfasından `Panvo-v0.2.1.html` dosyasını indirin. Dosya tek başına çalışır, yanında başka bir şey gerekmez. Bilgisayarda çift tıklayarak, telefonda dosya yöneticisinden tarayıcıyla açabilirsiniz. Güncel Chrome, Edge, Firefox ve Safari'de çalışması hedeflenir.
+## Neler yapılabilir
 
-Düzenleyici açıldığında üç kareden oluşan Masa Kurulmadan adlı örnek proje gelir. Görselleri dosyanın içine gömülüdür, hiçbir karesinde ses yoktur. Yeni düğmesiyle boş bir projeye geçebilirsiniz.
+- Kareleri 3 sütun ve 2 satırlık ızgaraya dizin; her kareye görsel, metin ve isterseniz ses ekleyin.
+- Metin türünü seçin: anlatım, konuşma, düşünce ya da efekt.
+- Her karenin ne kadar yakınlaşacağını ve açılışının ne kadar süreceğini ayarlayın, sayfayı okurun göreceği gibi önizleyin.
+- Düzenlemeye devam etmek için proje dosyasını kaydedin, paylaşmak için tek başına açılan okuma kopyası alın.
+- Depodaki MCP sunucusuyla projeyi bir yapay zekâ asistanına hazırlatın.
 
-- Kare ekle ile yeni kare açın. Her kare 3 sütun ve 2 satırlık ızgarada 1 ila 3 sütun, 1 ila 2 satır yer kaplar. Sayfa dolunca kare yeni sayfaya geçer.
-- Görsel seç ile PNG, JPEG, WebP, GIF, AVIF ya da BMP ekleyin. Dosyayı sayfadaki kareye sürükleyip bırakmak da olur.
-- Metin türü olarak anlatım, konuşma, düşünce ya da efekt seçin ve kare metnini yazın.
-- Ses seç ile kendi kaydınızı ekleyin: MP3, WAV, OGG, AAC, M4A, WebM ya da FLAC. Sesi olan kare, ses bitene kadar ekranda kalır.
-- Yakınlaştırma ve animasyon süresi sürgüleri karenin açılış hareketini ayarlar.
-- Önizle sayfayı okuyucunun göreceği gibi oynatır. Dokunma, Enter, boşluk ya da sağ ok sonraki kareye geçer; Esc durdurur.
-- Projeyi kaydet düzenlenebilir projeyi `.cizgiroman.json` dosyası olarak indirir, Aç ile geri yüklersiniz. Görsel ve sesler dosyanın içine gömülür.
-- Okuyucuya gönder, projeyi tek başına açılan bir HTML okuma kopyası olarak indirir. Bu dosyayı düzenleyici olmadan okutabilir, paylaşabilirsiniz.
+Her şey cihazınızda kalır. Panvo hiçbir dosyayı bir sunucuya göndermez.
 
-Hiçbir dosya bir sunucuya gönderilmez. Her şey tarayıcınızda kalır. Proje dosyası biçimi ve `.cizgiroman.json` uzantısı önceki sürümle aynıdır; eski projeler açılır.
+## İlk çizgi roman
 
-## Yapay zekâ asistanıyla proje hazırlama (MCP)
+1. `Panvo-v0.3.0.html` dosyasını indirip açın. Bilgisayarda çift tıklamanız yeter; telefonda dosya yöneticisinden tarayıcıyla açabilirsiniz. Güncel Chrome, Edge, Firefox ve Safari desteklenir.
+2. Düzenleyici üç karelik bir örnek projeyle açılır. Düzenlemek için bir kareye tıklayın ya da boş bir projeyle başlamak için **Yeni** düğmesine basın.
+3. **Kare ekle** yeni kare ekler. Her kare 1 ile 3 sütun, 1 ile 2 satır yer kaplar; sayfa dolunca sıradaki kare yeni sayfaya geçer.
+4. **Görsel seç** ile PNG, JPEG, WebP, GIF, AVIF ya da BMP ekleyin. Görsel dosyasını sayfadaki kareye sürükleyip bırakabilirsiniz.
+5. Metin türünü seçin ve kare metnini yazın.
+6. **Ses seç** ile kendi kaydınızı ekleyin (MP3, WAV, OGG, AAC, M4A, WebM ya da FLAC). Sesi olan kare, ses bitene kadar ekranda kalır.
+7. Yakınlaştırma ve animasyon süresi sürgülerini ayarlayın, sonra **Önizle** düğmesine basın. Dokunmak, Enter, boşluk ya da sağ ok sonraki kareye geçer; Esc durdurur.
+8. Kaldığınız yerden sürdürmek için **Projeyi kaydet**, paylaşmak için **Okuyucuya gönder** düğmesini kullanın.
 
-Depodaki `mcp/server.mjs`, MCP destekleyen bir istemcinin (Claude Desktop, Claude Code, Cursor gibi) Panvo projesi oluşturup düzenlemesini sağlayan yerel bir sunucudur. İstemciyle stdio üzerinden konuşur, ağa çıkmaz. Yalnız sizin belirlediğiniz çalışma klasöründeki `.cizgiroman.json` dosyalarını ve oradaki görsel ve sesleri okur. Ürettiği dosya, editörün Projeyi kaydet düğmesinin yazdığı dosyanın aynısıdır; editörde Aç ile açılır. Tek HTML'lik editör bu sunucuya bağlı değildir, onsuz da çalışır.
+## İki dosya: proje ve okuma kopyası
 
-MCP sunucusu indirilen HTML dosyasının içinde değildir; Node.js ile ayrıca kurulur. Kurulum bir kez yapılır. Node.js 22.2 veya üstü gerekir. Depoyu klonlayın (ya da sürüm sayfasındaki kaynak arşivini indirip açın), klasörüne girip bağımlılıkları kurun:
+| | Proje dosyası | Okuma kopyası |
+|---|---|---|
+| Nasıl alınır | Projeyi kaydet | Okuyucuya gönder |
+| Dosya | `ad.cizgiroman.json` | `ad.html` |
+| Ne işe yarar | Düzenlemeyi sürdürmek: **Aç** ile yeniden açılır | Paylaşmak ve okutmak: düzenleyici gerekmeden her tarayıcıda açılır |
+| İçinde ne var | Kareler, metinler, ayarlar, gömülü görsel ve sesler | Çizgi roman ve oynatıcı, tek sayfada |
+| Düzenlenir mi | Evet | Hayır |
+
+Asıl dosyanız proje dosyasıdır; okura okuma kopyasını gönderin. Proje biçimi ve `.cizgiroman.json` uzantısı önceki sürümlerle aynıdır, eski projeler eskisi gibi açılır.
+
+## Yapay zekâ asistanıyla hazırlamak (MCP)
+
+`mcp/server.mjs`, yerel bir [Model Context Protocol](https://modelcontextprotocol.io) sunucusudur. Claude Desktop, Claude Code ya da Cursor gibi bir MCP istemcisinin kendi görsel ve seslerinizle Panvo projesi oluşturup düzenlemesini sağlar. Düzenleyici buna bağlı değildir; sunucu ayrıca ve isteğe bağlı kurulur.
+
+Neler yapar:
+
+| Araç | İşi |
+|---|---|
+| `create_project` | Yeni proje oluşturur, isterseniz ilk kareleriyle. Var olan dosyanın üzerine yazmaz. |
+| `get_project` | Başlığı, sayfa düzenini ve kareleri özetler. Görsel ve seslerin içeriği değil, adı, türü ve boyutu gelir. |
+| `add_panel` | İstenen sıraya ya da sona kare ekler. |
+| `update_panel` | Yalnız verilen alanları değiştirir. Boş `image` ya da `audio` o medyayı kaldırır. |
+| `remove_panel` | Kareyi siler. Son kare silinmez. |
+
+Kare alanları düzenleyicidekilerle aynıdır: `text`, `kind` (`cap` anlatım, `say` konuşma, `think` düşünce, `fx` efekt), `width` 1 ile 3, `height` 1 ile 2, `zoom` 0 ile 100, `duration` 0 ile 60000 ms; `image` ve `audio` çalışma klasöründeki dosya yollarıdır. Önceden kaydedilmiş sürüm 1 projeleri doğrudan açılıp düzenlenir; dokunulmayan kareler ve medyalar olduğu gibi kalır.
+
+### Kurulum
+
+Node.js 22.2 veya üstü gerekir. Depoyu klonlayın (ya da bir sürümün kaynak arşivini indirip açın) ve bağımlılıkları bir kez kurun:
 
 ```sh
 git clone https://github.com/emincan2000/panvo.git
@@ -37,15 +69,7 @@ cd panvo
 npm ci
 ```
 
-Sonra çizgi romanlarınız için bir çalışma klasörü açın ve görsellerinizi, seslerinizi bu klasöre ya da alt klasörlerine koyun. Örneğin:
-
-```
-cizgi-romanlar/
-  medya/kapi.png
-  medya/gicirti.wav
-```
-
-İstemcinin MCP ayar dosyasına aşağıdaki girdiyi ekleyin. Yolların tamamı mutlak olmalıdır. `command` Node'un kendisidir; yolunu Linux ve macOS'ta `which node`, Windows'ta `where node` verir. İlk argüman depodaki `mcp/server.mjs`, ikincisi çalışma klasörüdür.
+Bir çalışma klasörü açın, görsel ve seslerinizi içine koyun; örneğin `cizgi-romanlar/medya/kapi.png` ve `cizgi-romanlar/medya/gicirti.wav`. Sonra sunucuyu istemcinin MCP ayarlarına ekleyin. Yolların hepsi mutlak olmalı; Node'un yolunu Linux ve macOS'ta `which node`, Windows'ta `where node` verir.
 
 ```json
 {
@@ -58,67 +82,31 @@ cizgi-romanlar/
 }
 ```
 
-Windows'ta ters bölüler ikilenir: `"command": "C:\\Program Files\\nodejs\\node.exe"`, `"args": ["C:\\Users\\ad\\panvo\\mcp\\server.mjs", "C:\\Users\\ad\\cizgi-romanlar"]`. Claude Code kullanıyorsanız aynı şeyi şu komutla eklersiniz:
+Windows'ta ters bölüler ikilenir: `"C:\\Users\\ad\\panvo\\mcp\\server.mjs"`. Claude Code'da:
 
 ```sh
 claude mcp add panvo -- /usr/local/bin/node /home/ad/panvo/mcp/server.mjs /home/ad/cizgi-romanlar
 ```
 
-İstemciyi yeniden başlatınca şu araçlar görünür:
+İstemciyi yeniden başlatın ve örneğin şunu yazın:
 
-- `create_project`: yeni proje oluşturur, isterseniz ilk kareleriyle. Var olan dosyanın üzerine yazmaz.
-- `get_project`: başlığı, sayfa düzenini ve kareleri özetler. Görsel ve seslerin yalnız adı, türü ve boyutu gelir, dosya içeriği gelmez.
-- `add_panel`: istenen sıraya ya da sona kare ekler.
-- `update_panel`: bir karenin yalnız verilen alanlarını değiştirir. `image` ya da `audio` için boş metin o medyayı kaldırır.
-- `remove_panel`: kareyi siler; son kare silinmez.
+> panvo ile "Gece Kapısı" başlıklı gece-kapisi.cizgiroman.json projesini oluştur. İlk kare medya/kapi.png görseliyle iki sütun genişliğinde olsun ve "Kapı gıcırdadı." yazsın. İkinci kare konuşma olsun: "Kim var orada?", sesi medya/gicirti.wav.
 
-Kare alanları editördekilerle aynıdır: `text`, `kind` (`cap` anlatım, `say` konuşma, `think` düşünce, `fx` efekt), `width` 1 ile 3, `height` 1 ile 2, `zoom` 0 ile 100, `duration` 0 ile 60000 ms. `image` ve `audio` çalışma klasörüne göre dosya yoludur. Görsel için PNG, JPEG, WebP, GIF, AVIF ve BMP, ses için MP3, WAV, OGG, AAC, M4A, WebM ve FLAC kabul edilir; dosyanın içeriği uzantısına uymalıdır ve tek dosya 32 MB'ı geçemez.
+Oluşan dosyayı düzenleyicide **Aç** ile açın. Düzenleyicide yaptığınız değişiklikleri sunucuyla sürdürmek isterseniz kaydettiğiniz dosyayı çalışma klasöründekinin yerine koyun.
 
-İstemciye örneğin şöyle yazabilirsiniz:
+### Sınırlar ve güvenlik
 
-> panvo ile gece-kapisi.cizgiroman.json adında "Gece Kapısı" başlıklı bir proje oluştur. İlk kare medya/kapi.png görseliyle iki sütun genişliğinde olsun ve "Kapı gıcırdadı." yazsın. İkinci kare bir konuşma olsun: "Kim var orada?", sesi medya/gicirti.wav. Sonra projeyi okuyup sayfa düzenini söyle.
+- Sunucu yalnız ikinci argüman olarak verilen çalışma klasörünün içinde çalışır. Mutlak yollar, `..` ve klasör dışına çıkan sembolik bağlar reddedilir.
+- Proje dosyası `.cizgiroman.json` ile bitmeli ve sembolik bağ olmamalıdır. Yeni projenin klasörü önceden var olmalıdır.
+- Görsel PNG, JPEG, WebP, GIF, AVIF ya da BMP; ses MP3, WAV, OGG, AAC, M4A, WebM ya da FLAC olmalıdır. İçerik uzantıya uymalı, tek dosya 32 MB'ı geçmemelidir.
+- İstemciyle stdio üzerinden konuşur, ağa çıkmaz. Dosya silen, klasör listeleyen ya da rastgele dosya okuyan aracı yoktur.
+- Yazım yarıda kalmaz: önce geçici dosyaya yazılıp diske işlenir, sonra tek adımda yerine taşınır. Geçersiz bir istek dosyayı değiştirmez.
+- Aynı makinede aynı projeye yazan sunucular projenin yanındaki `.<ad>.cizgiroman.json.lock` kilidiyle sıraya girer. Kilit 10 saniyede boşalmazsa çağrı "tekrar deneyin" hatasıyla döner. Çalışmayan bir sürecin bıraktığı kilit kendiliğinden kalkar; elle silmeniz gerekirse hata iletisi kilit dosyasının adını verir.
+- Düzenleyici kilidi kullanmaz. Bu yüzden sunucu yazmadan hemen önce dosyanın okunduğundan beri değişip değişmediğine bakar, değiştiyse yazmaz. Bu denetimle yazım arasındaki çok kısa anda yapılan bir değişiklik yine de kaybolabilir.
 
-Bitince Panvo editörünü açın, Aç düğmesiyle çalışma klasöründeki `gece-kapisi.cizgiroman.json` dosyasını seçin. Editörde yaptığınız değişiklikleri sunucuyla sürdürmek isterseniz, Projeyi kaydet ile inen dosyayı çalışma klasöründeki dosyanın yerine koyun.
+## Oynatıcıyı kendi sayfanızda kullanmak
 
-Güvenlik ve dosya kuralları:
-
-- Bütün yollar çalışma klasörüne göre görelidir. Mutlak yollar, `..` ve klasör dışına giden sembolik bağlar reddedilir. Proje dosyası `.cizgiroman.json` ile bitmeli ve sembolik bağ olmamalıdır; yeni projenin klasörü önceden var olmalıdır.
-- Her yazım önce geçici bir dosyaya yapılır, diske işlenir ve tek adımda yerine taşınır; yarım kalmış proje dosyası oluşmaz. Geçersiz bir istek dosyayı değiştirmez.
-- Aynı projeyi aynı anda birden çok MCP istemcisi ya da sunucu süreci düzenleyebilir. Her yazım okumadan yazmaya kadar projenin yanındaki gizli `.<ad>.cizgiroman.json.lock` kilidi altında yapılır, böylece aynı makinedeki sunucular birbirinin değişikliğini silmez. Başarılı dönen her çağrı diske işlenmiştir; kilit 10 saniyede boşalmazsa çağrı "tekrar deneyin" hatasıyla döner ve dosya değişmez. Sunucu, çalışmayan bir sürecin bıraktığı kilidi kendisi kaldırır; çalışan bir sürecin ya da başka makinenin kilidine dokunmaz. Hata iletisi hangi kilit dosyasının elle silinebileceğini söyler.
-- Kilidi editör ve elle dosya kopyalama tanımaz. Bu yüzden sunucu yazmadan hemen önce dosyanın okunduğundan beri değişip değişmediğine bakar; değişmişse yazmaz ve hata döner. Bu son denetim ile yazım arasındaki kısa anda yapılan bir dış değişiklik yine de ezilebilir.
-- Yeni proje dosyası yalnız tamamlanmış içeriğiyle ve var olan dosyayı ezmeden görünür. Sunucu yazarken kapansa da boş ya da yarım proje kalmaz.
-- Sunucu dosya silme, listeleme ya da genel dosya okuma aracı sunmaz.
-
-Önceden kaydedilmiş sürüm 1 projeleri doğrudan okunup düzenlenebilir; dokunulmayan kareler ve medyalar olduğu gibi kalır.
-
-## Geliştirme
-
-Node.js 22.2 veya üstü gerekir. Editör ve derleme bağımlılık kullanmaz; MCP sunucusu ve testleri için bir kez `npm ci` çalıştırın.
-
-```sh
-npm ci              # MCP SDK ve zod, package-lock.json'daki sürümlerle
-npm run build       # dist/Panvo-v0.2.1.html dosyasını üretir
-npm test            # proje modeli ve MCP sunucusu testleri
-npm run test:e2e    # derlenmiş dosyayla uçtan uca test
-```
-
-MCP testi, sunucuyu resmî MCP istemcisiyle ayrı bir süreç olarak başlatır ve stdio üzerinden konuşur. Medyalı proje oluşturmayı, düzenlemeyi, aynı anda gelen çağrıları, iki ayrı sunucu sürecinin aynı projeye aynı anda yazmasını, yetim ve çalışan kilitleri, klasör dışına kaçma denemelerini, hatalı istekleri ve eski sürüm 1 dosyalarını dener. Uçtan uca test de sunucunun yazdığı bir projeyi editörde Aç ile açıp aynen kaydedildiğini denetler.
-
-Uçtan uca test, PATH üzerindeki `chromium` ile ayrı bir profilde ve ağ kapalıyken çalışır. Önce örnek projenin üç gömülü görselinin çözüldüğünü ve hiçbir karede ses olmadığını denetler. Başka bir tarayıcı için `CHROMIUM=/yol/chrome` verin. Test kendi PNG ve WAV dosyalarını üretir; editörde görsel ve ses seçer, projeyi kaydedip yeniden açar, okuma kopyasını ayrı sekmede okutur ve 360 piksel genişlikte taşma arar. Ekran görüntülerini saklamak için `CRM_SHOTS=/klasör`, başka girdi denemek için `CRM_IMAGE` ve `CRM_AUDIO` kullanılabilir.
-
-Dosyalar:
-
-- `player/`: kareleri bir HTML öğesinde sırayla açan oynatıcı.
-- `editor/`: düzenleyici, proje modeli, okuyucu ve okuma kopyası üreticisi. `editor/samples/` örnek projenin görselleridir; derlemede dosyaya gömülür.
-- `mcp/server.mjs`: MCP istemcileri için yerel stdio sunucusu; proje modelini `editor/project.mjs` ile paylaşır.
-- `tools/build.mjs`: kaynakları tek bir çevrimdışı HTML dosyasında toplar.
-- `tests/`: birim ve uçtan uca testler.
-
-Geliştirirken depo kökünde `python3 -m http.server 8000 --bind 127.0.0.1` çalıştırıp `http://127.0.0.1:8000/editor/` adresini açabilirsiniz.
-
-### Oynatıcıyı başka bir sayfada kullanmak
-
-`player/player.js` ve `player/player.css` dosyalarını birlikte kopyalayın. Kapsayıcıya bir yükseklik ve `position: relative` verin.
+`player/player.js` bir sayfadaki kareleri herhangi bir öğenin içinde oynatır. `player/player.css` ile birlikte kopyalayın; kapsayıcıya bir yükseklik ve `position: relative` verin.
 
 ```html
 <link rel="stylesheet" href="./player/player.css">
@@ -133,13 +121,40 @@ Geliştirirken depo kökünde `python3 -m http.server 8000 --bind 127.0.0.1` ça
 </script>
 ```
 
-Izgara üç sütun ve iki satırdır. `area` standart CSS Grid konumudur. Paneller `image`, `pos`, `size`, `overlay` veya katmanlı bir CSS arka planı için `bg` alabilir. Baloncuklarda `text`, `kind` (`say`, `think`, `cap`, `fx`), yüzde cinsinden `x` ve `y`, isteğe bağlı `tail` (`l`, `r`) kullanılır. Metinler düz yazı olarak eklenir.
+- Izgara üç sütun ve iki satırdır; `area` bir CSS Grid konumudur.
+- Kare `image`, `pos`, `size`, `overlay` ya da katmanlı CSS arka planı için `bg` alabilir.
+- Balonda `text` (düz yazı olarak eklenir), `kind` (`say`, `think`, `cap`, `fx`), yüzde cinsinden `x` ve `y`, isteğe bağlı `tail` (`l`, `r`) bulunur.
+- Sayfa kendiliğinden ilerler. Esc ya da isteğe bağlı `signal` sayfayı atlar. Promise `completed` ya da `skipped` ile döner.
+- İsteğe bağlı üçüncü argümanda `speak(bubble, signal)` (konuşma bitince `true`, ses yoksa `false`), `stopVoice()`, `onPanel(panel)`, `onExit(result)` ve milisaniye cinsinden `timings` verilebilir. Varsayılan süreler `player.js` dosyasının başındadır.
 
-Sayfa kendiliğinden ilerler. Esc ya da verilen `signal` sayfayı atlar. Promise, sayfa kapandığında `completed` veya `skipped` döndürür. Üçüncü parametrede isteğe bağlı `speak(bubble, signal)` konuşma bittiğinde `true`, ses yoksa `false` döndürür; `stopVoice()`, `onPanel(panel)`, `onExit(result)` ve milisaniye cinsinden `timings` de verilebilir. Varsayılan süreler `player.js` dosyasının başındadır.
+### Proje dosyası biçimi
 
-### Proje dosyası
+Proje `version: 1`, `title` ve `panels` alanlarından oluşan bir JSON nesnesidir. Görsel ve sesler yalnız base64 `data:` adresi olarak kabul edilir; dış bağlantılar reddedilir. Yakınlaştırma 0 ile 100, süre 0 ile 60000 ms arasındadır. Sınır dışı değerler ya da bilinmeyen alanlar açılışta hata verir ve açık proje değişmez.
 
-Proje `version: 1`, `title` ve `panels` alanlarından oluşan bir JSON nesnesidir. Görsel ve sesler yalnız base64 `data:` adresi olarak kabul edilir; dış bağlantılar reddedilir. Yakınlaştırma 0 ile 100, süre 0 ile 60000 ms arasında olabilir. Sınır dışındaki değerler ya da bilinmeyen alanlar dosya açılırken hata verir ve açık proje değişmez.
+## Geliştirme
+
+Node.js 22.2 veya üstü gerekir. Düzenleyici ve derleme bağımlılık kullanmaz; `npm ci` sunucu ve testleri için MCP SDK ile zod'u kurar.
+
+```sh
+npm ci
+npm run build       # dist/Panvo-v0.3.0.html dosyasını üretir
+npm test            # proje modeli ve MCP sunucusu testleri
+npm run test:e2e    # derlenmiş dosyayı başsız Chromium'da sınar
+```
+
+MCP testi sunucuyu resmî MCP istemcisiyle ayrı bir süreç olarak başlatır; medyalı proje oluşturmayı, aynı anda gelen çağrıları, iki sunucunun aynı projeye birlikte yazmasını, yetim ve canlı kilitleri, klasör dışına kaçma denemelerini, hatalı istekleri ve sürüm 1 dosyalarını dener.
+
+Uçtan uca test PATH'teki `chromium` ile ayrı bir profilde ve ağ kapalıyken çalışır (başka tarayıcı için `CHROMIUM=/yol/chrome`). Kendi ürettiği görsel ve sesi seçer, projeyi kaydedip yeniden açar, okuma kopyasını ayrı sekmede okutur, MCP sunucusunun yazdığı bir projeyi açar ve 360 piksel genişlikte taşma arar. `CRM_SHOTS=/klasör` ekran görüntülerini saklar; `CRM_IMAGE` ve `CRM_AUDIO` başka girdi dener.
+
+Canlı geliştirme için depo kökünde `python3 -m http.server 8000 --bind 127.0.0.1` çalıştırıp `http://127.0.0.1:8000/editor/` adresini açın.
+
+| Yol | İçerik |
+|---|---|
+| `player/` | Kareleri sırayla açan oynatıcı |
+| `editor/` | Düzenleyici, proje modeli, okuyucu ve okuma kopyası üreticisi; `editor/samples/` örnek görseller |
+| `mcp/server.mjs` | Yerel stdio MCP sunucusu; proje modelini `editor/project.mjs` ile paylaşır |
+| `tools/build.mjs` | Her şeyi tek bir çevrimdışı HTML dosyasında toplar |
+| `tests/` | Birim ve uçtan uca testler |
 
 ## Lisans
 
@@ -149,8 +164,8 @@ Panvo, [zlib/libpng Lisansı (Atıf Şartlı)](LICENSE) (SPDX: `zlib-acknowledge
 - Özgün yazılımı sizin yazdığınızı iddia etmeyin. Değiştirilmiş sürümler değiştirildiği açıkça belirtilerek dağıtılmalıdır.
 - Lisans bildirimi kaynak dağıtımlarından çıkarılamaz.
 
-Lisans kendiliğinden eklenir. İndirilen düzenleyici lisansın tam metnini dosyanın içinde taşır ve atıfı sayfanın altında gösterir. Okuyucuya gönder ile üretilen her okuma kopyası Panvo'nun oynatıcı kodunu içerdiği için o da lisansın tam metnini taşır ve atıfı çizgi romanın altında gösterir. MCP ile hazırlanan projeler aynı `.cizgiroman.json` dosyalarıdır; okuma kopyaları düzenleyicide üretilir ve aynı bildirimi alır. Dosyayı paylaşırken bunları kaldırmayın.
+Lisans kendiliğinden eklenir. İndirilen düzenleyici lisansın tam metnini dosyanın içinde taşır ve atıfı sayfanın altında gösterir. Okuyucuya gönder (İngilizce arayüzde Export for readers) ile üretilen her okuma kopyası Panvo'nun oynatıcı kodunu içerdiği için o da lisansın tam metnini taşır ve atıfı çizgi romanın altında gösterir. MCP ile hazırlanan projeler aynı `.cizgiroman.json` dosyalarıdır; okuma kopyaları düzenleyicide üretilir ve aynı bildirimi alır. Dosyayı paylaşırken bunları kaldırmayın.
 
 Lisansın kapsamı bu depodaki Panvo motorudur: oynatıcı, düzenleyici, okuyucu, okuma kopyası üreticisi, MCP sunucusu, derleme aracı ve testler. Panvo ile yaptığınız çizgi romanlar (görselleriniz, metinleriniz ve sesleriniz) sizindir; Panvo bunlar üzerinde hak iddia etmez. `npm ci` ile kurulan MCP SDK ve zod gibi üçüncü taraf bağımlılıklar kendi lisanslarına tabidir.
 
-Örnek projenin `editor/samples/` altındaki üç görseli (`docs/panvo.webp` ekran görüntüsünde de görünür) emincan2000'in Filth oyunundan alınmıştır. Bu görseller Panvo ile birlikte, onun örnek projesi olarak yukarıdaki lisansla kopyalanabilir, değiştirilebilir ve dağıtılabilir. Bu izin Filth oyununun kendisini, oyunun diğer görsellerini, seslerini, metinlerini ya da adını kapsamaz.
+Örnek projenin `editor/samples/` altındaki üç görseli (`docs/panvo-demo.gif` ve `docs/panvo.webp` görsellerinde de görünür) emincan2000'in Filth oyunundan alınmıştır. Bu görseller Panvo ile birlikte, onun örnek projesi olarak yukarıdaki lisansla kopyalanabilir, değiştirilebilir ve dağıtılabilir. Bu izin Filth oyununun kendisini, oyunun diğer görsellerini, seslerini, metinlerini ya da adını kapsamaz.

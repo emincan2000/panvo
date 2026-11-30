@@ -7,6 +7,24 @@ const COLS = 3, ROWS = 2;
 // Sürüm 1 sınırları [alt, üst, adım]; adım 0 ondalığa izin verir. Sürgüler bunun pratik bir alt aralığını gösterir.
 export const NUMS = { width: [1, COLS, 1], height: [1, ROWS, 1], zoom: [0, 100, 0], duration: [0, 60000, 0] };
 const KEYS = Object.keys(makePanel());
+// Doğrulama iletileri. Varsayılan Türkçe (MCP sunucusu böyle kullanır); editör arayüz dilini verir.
+const MSG = {
+  tr: {
+    panel: (i, m) => `Panel ${i}: ${m}`, obj: 'nesne olmalı', unknown: k => `bilinmeyen alan ${k}`, missing: k => `${k} eksik`,
+    str: k => `${k} metin olmalı`, image: 'resim yerel base64 data URL olmalı', audio: 'ses yerel base64 data URL olmalı',
+    kind: `kind ${KINDS.join('/')} olmalı`, range: (k, lo, hi, int) => `${k} ${lo}..${hi} aralığında` + (int ? ' tam sayı' : '') + ' olmalı',
+    project: 'Proje nesne olmalı', field: k => `Bilinmeyen alan ${k}`, version: 'Desteklenmeyen sürüm', title: 'Başlık metin olmalı',
+    panels: 'En az bir panel gerekli', text: 'JSON metni bekleniyor', json: 'Geçersiz JSON',
+  },
+  en: {
+    panel: (i, m) => `Panel ${i}: ${m}`, obj: 'must be an object', unknown: k => `unknown field ${k}`, missing: k => `${k} is missing`,
+    str: k => `${k} must be text`, image: 'image must be a local base64 data URL', audio: 'audio must be a local base64 data URL',
+    kind: `kind must be ${KINDS.join('/')}`, range: (k, lo, hi, int) => `${k} must be ${int ? 'a whole number ' : ''}from ${lo} to ${hi}`,
+    project: 'The project must be an object', field: k => `Unknown field ${k}`, version: 'Unsupported version', title: 'The title must be text',
+    panels: 'At least one panel is required', text: 'JSON text expected', json: 'Invalid JSON',
+  },
+};
+const msg = lang => MSG[lang] || MSG.tr;
 
 export function makePanel() {
   return { image: '', imageName: '', audio: '', audioName: '', text: '', kind: 'cap', width: 1, height: 1, zoom: 10, duration: 450 };
@@ -17,38 +35,40 @@ function isDataUrl(v, mimes) {
   return !!m && mimes.includes(m[1]) && m[2].length % 4 === 0;
 }
 
-function checkPanel(p, i) {
-  const fail = (msg) => { throw new Error(`Panel ${i + 1}: ${msg}`); };
-  if (!p || typeof p !== 'object' || Array.isArray(p)) fail('nesne olmalı');
-  for (const k of Object.keys(p)) if (!KEYS.includes(k)) fail(`bilinmeyen alan ${k}`);
-  for (const k of KEYS) if (!(k in p)) fail(`${k} eksik`);
+function checkPanel(p, i, M) {
+  const fail = (m) => { throw new Error(M.panel(i + 1, m)); };
+  if (!p || typeof p !== 'object' || Array.isArray(p)) fail(M.obj);
+  for (const k of Object.keys(p)) if (!KEYS.includes(k)) fail(M.unknown(k));
+  for (const k of KEYS) if (!(k in p)) fail(M.missing(k));
   for (const k of ['image', 'imageName', 'audio', 'audioName', 'text', 'kind'])
-    if (typeof p[k] !== 'string') fail(`${k} metin olmalı`);
-  if (p.image && !isDataUrl(p.image, IMAGE_MIME)) fail('resim yerel base64 data URL olmalı');
-  if (p.audio && !isDataUrl(p.audio, AUDIO_MIME)) fail('ses yerel base64 data URL olmalı');
-  if (!KINDS.includes(p.kind)) fail(`kind ${KINDS.join('/')} olmalı`);
+    if (typeof p[k] !== 'string') fail(M.str(k));
+  if (p.image && !isDataUrl(p.image, IMAGE_MIME)) fail(M.image);
+  if (p.audio && !isDataUrl(p.audio, AUDIO_MIME)) fail(M.audio);
+  if (!KINDS.includes(p.kind)) fail(M.kind);
   for (const [k, [lo, hi, step]] of Object.entries(NUMS)) {
     const v = p[k];
     if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi || (step && v % step !== 0))
-      fail(`${k} ${lo}..${hi} aralığında` + (step ? ' tam sayı' : '') + ' olmalı');
+      fail(M.range(k, lo, hi, Boolean(step)));
   }
   return Object.fromEntries(KEYS.map((k) => [k, p[k]]));
 }
 
-export function validateProject(d) {
-  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('Proje nesne olmalı');
-  for (const k of Object.keys(d)) if (!['version', 'title', 'panels'].includes(k)) throw new Error(`Bilinmeyen alan ${k}`);
-  if (d.version !== 1) throw new Error('Desteklenmeyen sürüm');
-  if (typeof d.title !== 'string') throw new Error('Başlık metin olmalı');
-  if (!Array.isArray(d.panels) || !d.panels.length) throw new Error('En az bir panel gerekli');
-  return { version: 1, title: d.title, panels: d.panels.map(checkPanel) };
+export function validateProject(d, lang) {
+  const M = msg(lang);
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error(M.project);
+  for (const k of Object.keys(d)) if (!['version', 'title', 'panels'].includes(k)) throw new Error(M.field(k));
+  if (d.version !== 1) throw new Error(M.version);
+  if (typeof d.title !== 'string') throw new Error(M.title);
+  if (!Array.isArray(d.panels) || !d.panels.length) throw new Error(M.panels);
+  return { version: 1, title: d.title, panels: d.panels.map((p, i) => checkPanel(p, i, M)) };
 }
 
-export function parseProject(jsonText) {
-  if (typeof jsonText !== 'string') throw new Error('JSON metni bekleniyor');
+export function parseProject(jsonText, lang) {
+  const M = msg(lang);
+  if (typeof jsonText !== 'string') throw new Error(M.text);
   let d;
-  try { d = JSON.parse(jsonText); } catch { throw new Error('Geçersiz JSON'); }
-  return validateProject(d);
+  try { d = JSON.parse(jsonText); } catch { throw new Error(M.json); }
+  return validateProject(d, lang);
 }
 
 export function serializeProject(project) {

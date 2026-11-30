@@ -1,0 +1,113 @@
+// Editor and reader UI strings. English is the default; Turkish keeps the original wording.
+// Static HTML uses data-i18n (text) and data-i18n-title / -aria-label / -placeholder (attributes).
+export const LANGS = ['en', 'tr'];
+
+export const STRINGS = {
+  en: {
+    projectName: 'Project name', untitled: 'Untitled project', language: 'Language',
+    fileGroup: 'Editable project', publishGroup: 'Reader export and preview',
+    new: 'New', newTitle: 'Start a new blank project',
+    open: 'Open', openTitle: 'Open a saved .cizgiroman.json project',
+    save: 'Save project', saveTitle: 'Save the project file (.cizgiroman.json) to keep editing later',
+    exportBook: 'Export for readers', exportTitle: 'Download one offline HTML file to share with readers',
+    preview: 'Preview', previewTitle: 'Play the page the way readers will see it', stop: 'Stop',
+    page: 'Page', pageNav: 'Page navigation', prevPage: 'Previous page', nextPage: 'Next page',
+    frameActions: 'Edit panel', earlier: 'Move panel earlier', later: 'Move panel later',
+    remove: 'Delete panel', removeTitle: 'Delete the selected panel',
+    previewHint: 'Reading preview — tap a panel or press → to advance · Esc to exit',
+    stage: 'Comic page', panels: 'Panels', addPanel: 'Add panel', strip: 'Panels in this project',
+    image: 'Image', dropImage: 'Drop an image here or choose one', chooseImage: 'Choose image', changeImage: 'Change image',
+    clear: 'Remove', clearImage: 'Remove image', noImage: 'No image selected', addImageCue: 'Add image',
+    text: 'Text', textKind: 'Text type', cap: 'Caption', say: 'Speech', think: 'Thought', fx: 'Sound effect',
+    caption: 'Panel text', captionPlaceholder: 'Write the text…',
+    layout: 'Layout', width: 'Width', height: 'Height',
+    col1: '1 column', col2: '2 columns', col3: '3 columns', row1: '1 row', row2: '2 rows',
+    zoom: 'Zoom', zoomValue: z => z + '%',
+    sound: 'Sound and timing', chooseAudio: 'Choose sound', changeAudio: 'Change sound',
+    clearAudio: 'Remove sound', noAudio: 'No sound selected', listen: 'Panel sound',
+    duration: 'Animation length', license: 'Panvo, licensed under zlib-acknowledgement:',
+    panel: n => 'Panel ' + n, meta: (page, w, h) => `Page ${page} · ${w}×${h}`,
+    unsaved: 'Unsaved changes', confirmReplace: 'You have unsaved changes. Close the open project anyway?',
+    confirmRemove: n => `Delete panel ${n}?`, newOpened: 'New project started.', opened: 'Project opened.',
+    saved: 'Editable project downloaded.', exported: 'Single HTML file for readers downloaded.',
+    readFail: 'The file could not be read.', failed: 'The action could not be completed.',
+    badImage: 'This file type is not supported. Try PNG, JPEG or WebP.',
+    badAudio: 'This file type is not supported. Try MP3, WAV or OGG.',
+    imageDecode: 'The image could not be opened.', added: name => name + ' added.',
+    dropImageHere: 'You can drop an image file here.', dropAudioHere: 'You can drop a sound file here.',
+    dropPanel: 'You can drop an image or sound file on a panel.',
+    previewPage: n => 'Preview · Page ' + n, previewDone: 'Preview finished.', previewStopped: 'Preview stopped.',
+    sampleFail: 'Add an image to the blank project to get started.', fileStem: 'Comic',
+    readerFail: 'The reader files could not be loaded.',
+    audio: {
+      blocked: 'The browser blocked automatic sound; tap the page to turn sound on.',
+      failed: 'This sound cannot be played in this browser.',
+    },
+    book: {
+      lang: 'en', read: 'Read', stop: 'Stop', again: 'Read again', comic: 'Comic',
+      hint: 'Tap a panel or press the right arrow to move on.', end: 'The end', stopped: 'Stopped',
+      made: 'Made with Panvo.', license: 'Panvo, licensed under zlib-acknowledgement:',
+    },
+    sample: {
+      title: 'Before the Table Is Set',
+      texts: ['The first lantern was lit in the training hall.', 'Who is this room waiting for?', 'The candles are lit. The table is still empty.'],
+    },
+  },
+  tr: {
+    projectName: 'Proje adı', untitled: 'Adsız proje', language: 'Dil',
+    fileGroup: 'Düzenlenebilir proje', publishGroup: 'Okuyucu çıktısı ve önizleme',
+    new: 'Yeni', newTitle: 'Yeni boş proje başlat',
+    open: 'Aç', openTitle: 'Kayıtlı .cizgiroman.json projesini aç',
+    save: 'Projeyi kaydet', saveTitle: 'Tekrar düzenlemek için proje dosyasını (.cizgiroman.json) kaydet',
+    exportBook: 'Okuyucuya gönder', exportTitle: 'Okuyucuya göndermek için tek dosyalık çevrimdışı HTML indir',
+    preview: 'Önizle', previewTitle: 'Sayfayı okuyucunun göreceği gibi oynat', stop: 'Durdur',
+    page: 'Sayfa', pageNav: 'Sayfa gezintisi', prevPage: 'Önceki sayfa', nextPage: 'Sonraki sayfa',
+    frameActions: 'Kareyi düzenle', earlier: 'Kareyi öne taşı', later: 'Kareyi arkaya taşı',
+    remove: 'Kareyi sil', removeTitle: 'Seçili kareyi sil',
+    previewHint: 'Okuma önizlemesi — ilerlemek için kareye dokun veya → tuşuna bas · çıkmak için Esc',
+    stage: 'Çizgi roman sayfası', panels: 'Kareler', addPanel: 'Kare ekle', strip: 'Projedeki kareler',
+    image: 'Görsel', dropImage: 'Görsel bırakın veya seçin', chooseImage: 'Görsel seç', changeImage: 'Görseli değiştir',
+    clear: 'Kaldır', clearImage: 'Görseli kaldır', noImage: 'Görsel seçilmedi', addImageCue: 'Görsel ekle',
+    text: 'Metin', textKind: 'Metin türü', cap: 'Anlatım', say: 'Konuşma', think: 'Düşünce', fx: 'Efekt',
+    caption: 'Kare metni', captionPlaceholder: 'Metni yaz…',
+    layout: 'Yerleşim', width: 'Genişlik', height: 'Yükseklik',
+    col1: '1 sütun', col2: '2 sütun', col3: '3 sütun', row1: '1 satır', row2: '2 satır',
+    zoom: 'Yakınlaştırma', zoomValue: z => '%' + z,
+    sound: 'Ses ve zamanlama', chooseAudio: 'Ses seç', changeAudio: 'Sesi değiştir',
+    clearAudio: 'Sesi kaldır', noAudio: 'Ses seçilmedi', listen: 'Kare sesi',
+    duration: 'Animasyon süresi', license: 'Panvo, zlib-acknowledgement lisansıyla:',
+    panel: n => 'Kare ' + n, meta: (page, w, h) => `Sayfa ${page} · ${w}×${h}`,
+    unsaved: 'Kaydedilmemiş değişiklikler', confirmReplace: 'Kaydedilmemiş değişiklikler var. Açık projeden çıkılsın mı?',
+    confirmRemove: n => `Kare ${n} silinsin mi?`, newOpened: 'Yeni proje açıldı.', opened: 'Proje açıldı.',
+    saved: 'Düzenlenebilir proje indirildi.', exported: 'Okuyucu için tek HTML dosyası indirildi.',
+    readFail: 'Dosya okunamadı.', failed: 'İşlem tamamlanamadı.',
+    badImage: 'Bu dosya biçimi desteklenmiyor. PNG, JPEG veya WebP deneyin.',
+    badAudio: 'Bu dosya biçimi desteklenmiyor. MP3, WAV veya OGG deneyin.',
+    imageDecode: 'Görsel açılamadı.', added: name => name + ' eklendi.',
+    dropImageHere: 'Buraya bir görsel dosyası bırakabilirsiniz.', dropAudioHere: 'Buraya bir ses dosyası bırakabilirsiniz.',
+    dropPanel: 'Kareye bir görsel veya ses dosyası bırakabilirsiniz.',
+    previewPage: n => 'Önizleme · Sayfa ' + n, previewDone: 'Önizleme tamamlandı.', previewStopped: 'Önizleme durduruldu.',
+    sampleFail: 'Boş projeye bir görsel ekleyerek başlayabilirsiniz.', fileStem: 'Çizgi roman',
+    readerFail: 'Okuyucu dosyası yüklenemedi.',
+    audio: {
+      blocked: 'Tarayıcı otomatik sesi engelledi; sesi açmak için sayfaya dokunun.',
+      failed: 'Bu ses tarayıcıda oynatılamadı.',
+    },
+    book: {
+      lang: 'tr', read: 'Oku', stop: 'Durdur', again: 'Yeniden oku', comic: 'Çizgi roman',
+      hint: 'Kareye dokunarak veya sağ okla ilerleyebilirsin.', end: 'Son', stopped: 'Durduruldu',
+      made: 'Panvo ile hazırlandı.', license: 'Panvo, zlib-acknowledgement lisansıyla:',
+    },
+    sample: {
+      title: 'Masa Kurulmadan',
+      texts: ['Talim salonunda ilk fener yandı.', 'Bu oda kimi bekliyor?', 'Mumlar yandı. Masa henüz boş.'],
+    },
+  },
+};
+
+// Fills every marked element in root with the strings of one language.
+export function applyStrings(root, T) {
+  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = T[el.dataset.i18n];
+  for (const attr of ['title', 'aria-label', 'placeholder'])
+    for (const el of root.querySelectorAll(`[data-i18n-${attr}]`)) el.setAttribute(attr, T[el.getAttribute('data-i18n-' + attr)]);
+}

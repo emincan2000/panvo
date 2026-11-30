@@ -7,29 +7,31 @@ function asModule(source) {
   });
 }
 
-async function load(url) {
+async function load(url, fail) {
   const r = await fetch(url);
-  if (!r.ok) throw new Error('Okuyucu dosyası yüklenemedi.');
+  if (!r.ok) throw new Error(fail);
   return r.text();
 }
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-export async function buildBook(project) {
+// T: the reader strings of the chosen language (STRINGS[lang].book plus audio and readerFail).
+export async function buildBook(project, T) {
   const data = json(project); // tıklama anı: okuyucu dosyaları beklenirken yapılan düzenlemeler kitaba girmez
   const source = JSON.parse(document.querySelector('#modules').textContent).imports;
   const imports = {};
   for (const name of ['motor/project', 'motor/player', 'motor/reader']) {
-    imports[name] = source[name].startsWith('data:') ? source[name] : await asModule(await load(source[name]));
+    imports[name] = source[name].startsWith('data:') ? source[name] : await asModule(await load(source[name], T.readerFail));
   }
   const styles = await Promise.all(['playerStyle', 'readerStyle', 'editorStyle'].map(id => {
     const el = document.getElementById(id);
-    return el.tagName === 'STYLE' ? el.textContent : load(el.href);
+    return el.tagName === 'STYLE' ? el.textContent : load(el.href, T.readerFail);
   }));
   const licenseEl = document.getElementById('license');
-  const license = licenseEl.tagName === 'SCRIPT' ? licenseEl.textContent : await load(licenseEl.href);
+  const license = licenseEl.tagName === 'SCRIPT' ? licenseEl.textContent : await load(licenseEl.href, T.readerFail);
   // Lisansın 1. maddesi: üründe kullanılınca bu atıf belgede yer almalı.
   const credit = license.match(/^\s*(Portions Copyright .+)$/m)[1];
-  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panvo</title><script type="text/plain" id="license">${license}</script><style>
+  const text = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  return `<!doctype html><html lang="${T.lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panvo</title><script type="text/plain" id="license">${license}</script><style>
   ${styles.join('\n')}
   *,*::before,*::after{box-sizing:border-box}
   html{background:#111318;color:#f3ede4}
@@ -44,22 +46,22 @@ export async function buildBook(project) {
   p{margin:0;color:#b8bcc8;font-size:.92rem;font-variant-numeric:tabular-nums}
   footer{color:#868b98;font-size:.78rem;text-align:center;overflow-wrap:anywhere}
   </style>
-  <header><h1></h1><button type="button">Oku</button></header><main id="stage" class="reading-stage" aria-label="Çizgi roman"></main><p role="status">Kareye dokunarak veya sağ okla ilerleyebilirsin.</p><footer><small>Panvo ile hazırlandı. Panvo, zlib-acknowledgement lisansıyla: ${credit}</small></footer>
-  <script type="application/json" id="project">${data}</script><script type="importmap">${json({imports})}</script>
+  <header><h1></h1><button type="button">${text(T.read)}</button></header><main id="stage" class="reading-stage" aria-label="${text(T.comic)}"></main><p role="status">${text(T.hint)}</p><footer><small>${text(T.made)} ${text(T.license)} ${credit}</small></footer>
+  <script type="application/json" id="project">${data}</script><script type="application/json" id="strings">${json(T)}</script><script type="importmap">${json({imports})}</script>
   <script type="module">
   import {readComic} from 'motor/reader';
-  const project=JSON.parse(document.getElementById('project').textContent);
+  const project=JSON.parse(document.getElementById('project').textContent), T=JSON.parse(document.getElementById('strings').textContent);
   document.title=document.querySelector('h1').textContent=project.title;
   const button=document.querySelector('button'), status=document.querySelector('p');
   let controller;
   button.onclick=async()=>{
     if(controller){controller.abort();return}
-    controller=new AbortController();button.textContent='Durdur';
+    controller=new AbortController();button.textContent=T.stop;
     const onEsc=e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();controller.abort()}};document.addEventListener('keydown',onEsc);
     try{
-      const result=await readComic(document.querySelector('main'),project,{signal:controller.signal,onPage:(i,n)=>status.textContent=(i+1)+' / '+n,onError:s=>status.textContent=s});
-      status.textContent=result==='completed'?'Son':'Durduruldu';
-    }finally{document.removeEventListener('keydown',onEsc);controller=null;button.textContent='Yeniden oku'}
+      const result=await readComic(document.querySelector('main'),project,{signal:controller.signal,messages:T.audio,onPage:(i,n)=>status.textContent=(i+1)+' / '+n,onError:s=>status.textContent=s});
+      status.textContent=result==='completed'?T.end:T.stopped;
+    }finally{document.removeEventListener('keydown',onEsc);controller=null;button.textContent=T.again}
   };
   </script></html>`;
 }
